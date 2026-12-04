@@ -15,6 +15,7 @@ import {
   LayoutList,
   Megaphone,
   Menu,
+  Play,
   Receipt,
   Reply,
   X,
@@ -141,6 +142,7 @@ function Landing() {
       <Header />
       <main>
         <Hero />
+        <ExplainerVideo />
         <Counter />
         <Problem />
         <HowItWorks />
@@ -262,6 +264,69 @@ function Hero() {
           </p>
         </div>
         <HeroMock />
+      </div>
+    </section>
+  );
+}
+
+/* The 47-second explainer. Source: ../wynback-video (Remotion). Loads nothing until played. */
+function ExplainerVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  const tracked = useRef(false);
+
+  const play = () => {
+    setStarted(true);
+    void videoRef.current?.play();
+  };
+
+  return (
+    <section aria-labelledby="explainer-title" className="pb-20 sm:pb-28">
+      <div className={container}>
+        <div className="mx-auto max-w-[980px]">
+          <h2 id="explainer-title" className={`${h2} text-center`}>
+            Wynback in under a minute.
+          </h2>
+          <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl bg-[var(--wb-wash)] shadow-[0_2px_4px_rgba(11,26,38,0.06),0_28px_56px_-20px_rgba(11,26,38,0.3)] ring-1 ring-[var(--wb-line)]">
+            <video
+              ref={videoRef}
+              src="/video/wynback-explainer.mp4"
+              poster="/video/wynback-explainer-poster.jpg"
+              preload="none"
+              playsInline
+              controls={started}
+              className="h-full w-full"
+              onPlay={() => {
+                if (tracked.current) return;
+                tracked.current = true;
+                trackEvent("explainer_played");
+              }}
+              onEnded={() => trackEvent("explainer_finished")}
+            >
+              Your browser can&apos;t play this video.
+            </video>
+            {!started && (
+              <button
+                type="button"
+                onClick={play}
+                aria-label="Play the Wynback video, 47 seconds, no sound"
+                className="group absolute inset-0 flex items-end justify-start p-2.5 transition-colors hover:bg-[rgba(11,26,38,0.04)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--wb-ink)] sm:p-6"
+              >
+                {/* Bottom-left, clear of the frame's own text. */}
+                <span className="inline-flex items-center gap-2.5 rounded-full bg-[var(--wb-ink)] py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-white shadow-[0_12px_32px_-8px_rgba(11,26,38,0.6)] transition-transform duration-200 group-hover:scale-[1.04] sm:py-2.5 sm:pl-2.5 sm:pr-5 sm:text-base">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[var(--wb-ink)] sm:h-9 sm:w-9">
+                    <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden />
+                  </span>
+                  Watch the video
+                  <span className="font-normal text-white/70">0:47</span>
+                </span>
+              </button>
+            )}
+          </div>
+          <p className="mt-4 text-center text-[15px] text-[var(--wb-ink-2)]">
+            47 seconds. No sound needed.
+          </p>
+        </div>
       </div>
     </section>
   );
