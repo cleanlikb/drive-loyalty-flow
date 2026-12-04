@@ -20,21 +20,22 @@ export type Database = {
           dealer_id: string
           id: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dealer_id: string
           id?: string
           kind: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Update: {
           created_at?: string
           dealer_id?: string
           id?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -57,6 +58,7 @@ export type Database = {
           selected: boolean
           sequence_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cohort_id: string
           created_at?: string
@@ -108,6 +110,7 @@ export type Database = {
           id: string
           month: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dealer_id: string
@@ -151,6 +154,7 @@ export type Database = {
           trim: string | null
           vehicle_reg: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dealer_id: string
@@ -223,6 +227,7 @@ export type Database = {
           user_id: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_send_cap?: number
@@ -277,6 +282,7 @@ export type Database = {
           read_at: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -326,6 +332,7 @@ export type Database = {
           subject: string | null
           summary: string | null
         }
+        ComputedFields: never
         Insert: {
           classification?: Database["public"]["Enums"]["reply_classification"]
           confidence?: number | null
@@ -413,6 +420,7 @@ export type Database = {
           step: number
           subject: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           bounced_at?: string | null
@@ -486,6 +494,7 @@ export type Database = {
           stopped_reason: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cohort_customer_id?: string | null
           customer_id: string
@@ -537,7 +546,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_dealer_id: { Args: never; Returns: string }
+      current_dealer_id: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       customer_status: "active" | "no_longer_owns" | "unsubscribed"
