@@ -62,6 +62,24 @@ typography:
     fontWeight: 600
     lineHeight: 1.04
     letterSpacing: "-0.035em"
+  display-band:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3.25rem"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.035em"
+  display-band-sm:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.035em"
+  figure-band-sm:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.75rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.03em"
   figure:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "4.5rem"
@@ -196,7 +214,8 @@ Colour is semantic, not ornamental. Green says "do this" and means nothing else;
 - Hanken Grotesk throughout, semibold display with tight negative tracking.
 - One action colour (green); one reserved signal colour (amber, replies only).
 - Product shown as labelled example HTML UI with soft, ink-tinted shadows.
-- One authored motion: the reply card arriving in the hero.
+- Two authored motions, both about a customer coming back: the reply card arriving in the hero, and the email sequence playing once in How it works.
+- No small label above a heading. Headings carry their own weight.
 - Tabular numerals across the page.
 
 ## Colors
@@ -321,6 +340,18 @@ The hero's crafted HTML product UI, captioned "Example. Customers, dealer and em
 
 **Reply arrival motion:** the page's one authored motion. The reply card enters after a 700ms delay over 900ms on `cubic-bezier(0.16, 1, 0.3, 1)`, from 14px down, 98% scale, 4px blur and transparent to rest. It runs only under `prefers-reduced-motion: no-preference`; otherwise the card simply sits in place. **Counter count-up:** when a slider moves, the counter total eases to its new value over 450ms (quartic ease-out); with reduced motion it jumps straight there, and screen readers hear only the final number through a hidden live region. All other motion is state feedback: 200ms colour transitions, the 2px arrow nudge, and the mobile sticky CTA's 300ms ease-out slide.
 
+### Comparison Panels (problem)
+Two panels side by side (stacked on mobile). Left, on Wash with no shadow: "Strangers you pay to reach", three rows on a dashed Placeholder Dash border (icon, channel, "You pay"). Right, white with the Product window shadow: "People who've already bought from you", customers with Ink initials circles and "Heard nothing". The cold side is flat and dashed; the warm side is lifted and solid.
+
+### Email Sequence (How it works)
+A Step Panel block under the three steps showing one customer's month: Email 1 and 2 sent (Ink check circles, white cards), the reply (Reply Amber circle, Floating reply shadow, Deep Amber label), and Email 3 not sent (dashed circle and dashed card). A 2px thread joins the circles, across on desktop and down on mobile. **Sequence motion:** plays once when the panel scrolls into view: the thread draws over 1.9s and the four steps arrive at 150, 600, 1150 and 1650ms over 800ms each, from 14px down with 4px blur, on `cubic-bezier(0.16, 1, 0.3, 1)`. It only arms when the panel starts below the fold; with reduced motion, no JavaScript, or the panel already on screen, everything renders in place.
+
+### Time Band
+Full-width Ink section between Outcomes and Proof, the page's mid-scroll high point. Headline at display-band, Ink Panel Text support copy, and a comparison of two rows: label, figure-band figure, a 12px bar (Ink Panel Text full width for "by hand", a white sliver on a 10% white track for Wynback), and a muted note. Captioned with the assumption behind the figure.
+
+### Featured Plan
+The middle pricing card is Ink with white text, a deep soft shadow, and 20px extra height top and bottom on desktop; its button is the green primary while the others are outline. It carries no "most popular" style label unless that becomes true.
+
 ### Final CTA Band
 Full-width Ink section with a white headline at headline size, Ink Panel Text support copy, and a Light button.
 
@@ -344,4 +375,5 @@ The page themes the scrollbar while it is mounted: thin, Placeholder Dash (#A9B4
 - **Don't** use green for decorative fills or large background fields; its tint (#E6F2EC) appears only as a button hover fill.
 - **Don't** fill placeholders with colour, fake testimonials, logos or statistics.
 - **Don't** add a second typeface, or hard or offset shadows.
-- **Don't** add more authored motion alongside the reply arrival; the hero reply is the one moment.
+- **Don't** add authored motion beyond the hero reply and the email sequence. Both are about a customer coming back.
+- **Don't** put a small label or kicker above a heading.

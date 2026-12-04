@@ -8,7 +8,17 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ArrowRight, Check, FileSpreadsheet, Menu, Reply, X } from "lucide-react";
+import {
+  ArrowRight,
+  Ban,
+  Check,
+  LayoutList,
+  Megaphone,
+  Menu,
+  Receipt,
+  Reply,
+  X,
+} from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 const DEMO_URL = "https://calendar.app.google/tjezLnaDgZ53Dhc78";
@@ -184,6 +194,7 @@ function Landing() {
         <Problem />
         <HowItWorks />
         <Outcomes />
+        <TimeBand />
         <Proof />
         <Pricing />
         <Faq />
@@ -283,16 +294,15 @@ function Hero() {
         className={`${container} grid items-center gap-16 pb-24 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-24`}
       >
         <div>
-          <p className="mb-5 text-[15px] font-semibold text-[var(--wb-ink-2)]">
-            Automated prospecting for UK used-car dealers
-          </p>
           <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance sm:text-[3.6rem] lg:text-[4.1rem]">
             You&apos;ve sold to them before. <span>Sell to them again.</span>
           </h1>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-[var(--wb-ink-2)] sm:text-xl">
-            Every month, Wynback finds the past customers most likely to change their car, and its
-            AI writes them emails in your name, designed to get a reply. Check them first or put it
-            on autopilot.
+            <span className="font-semibold text-[var(--wb-ink)]">
+              Wynback automates your dealership&apos;s prospecting.
+            </span>{" "}
+            Every month it finds the past customers most likely to change their car, and its AI
+            writes them emails in your name, designed to get a reply.
           </p>
           <DemoButton location="hero" className="mt-9 w-full sm:w-auto" />
           <p className="mt-4 text-[15px] text-[var(--wb-ink-2)]">
@@ -539,27 +549,78 @@ function Problem() {
         <h2 className={`${h2} max-w-[22ch]`}>
           You pay to find new buyers while your old ones buy from someone else.
         </h2>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-[var(--wb-line)] bg-[var(--wb-line)] md:grid-cols-[1fr_1.35fr]">
-          <div className="bg-white p-8 sm:p-10">
-            <p className="text-lg leading-relaxed text-[var(--wb-ink-2)]">
-              <span className="font-semibold text-[var(--wb-ink)]">
-                Most of the marketing money goes on strangers:
-              </span>{" "}
-              portal listings, ads, lead fees. Every one of those leads has to be won from scratch.
+        <div className="mt-14 grid items-stretch gap-6 md:grid-cols-[1fr_1.2fr] md:gap-8">
+          {/* Where the money goes: cold, costed, at arm's length. */}
+          <div className="flex flex-col rounded-2xl bg-[var(--wb-wash)] p-7 sm:p-9">
+            <h3 className="text-xl font-semibold tracking-[-0.02em]">Strangers you pay to reach</h3>
+            <ul className="mt-6 space-y-3">
+              {[
+                { icon: LayoutList, label: "Portal listings" },
+                { icon: Megaphone, label: "Ads" },
+                { icon: Receipt, label: "Lead fees" },
+              ].map(({ icon: Icon, label }) => (
+                <li
+                  key={label}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[#A9B4BC] px-4 py-3.5"
+                >
+                  <span className="inline-flex items-center gap-3 font-medium">
+                    <Icon className="h-[18px] w-[18px] text-[var(--wb-ink-2)]" aria-hidden />
+                    {label}
+                  </span>
+                  <span className="text-sm font-semibold text-[var(--wb-ink-2)]">You pay</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-7 text-base leading-relaxed text-[var(--wb-ink-2)]">
+              This is where most of the marketing money goes, and every one of those leads has to be
+              won from scratch.
             </p>
           </div>
-          <div className="bg-white p-8 sm:p-10">
-            <p className="text-lg leading-relaxed text-[var(--wb-ink-2)]">
+
+          {/* Who's already there: warm, named, ignored. */}
+          <div className="flex flex-col rounded-2xl bg-white p-7 shadow-[0_1px_2px_rgba(11,26,38,0.06),0_24px_48px_-16px_rgba(11,26,38,0.22)] sm:p-9">
+            <h3 className="text-xl font-semibold tracking-[-0.02em]">
+              People who&apos;ve already bought from you
+            </h3>
+            <ul className="mt-6 divide-y divide-[var(--wb-line)]">
+              {[
+                { n: "Emma Clarke", c: "Bought a BMW 3 Series" },
+                { n: "Daniel Okafor", c: "Bought a Nissan Qashqai" },
+                { n: "Sophie Turner", c: "Bought a Ford Kuga" },
+              ].map((r) => (
+                <li key={r.n} className="flex items-center justify-between gap-3 py-3">
+                  <span className="flex items-center gap-3">
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--wb-ink)] text-xs font-semibold text-white"
+                      aria-hidden
+                    >
+                      {r.n
+                        .split(" ")
+                        .map((p) => p[0])
+                        .join("")}
+                    </span>
+                    <span>
+                      <span className="block font-medium">{r.n}</span>
+                      <span className="block text-[13px] text-[var(--wb-ink-2)]">{r.c}</span>
+                    </span>
+                  </span>
+                  <span className="text-right text-sm font-semibold text-[var(--wb-ink-2)]">
+                    Heard nothing
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-7 text-base leading-relaxed text-[var(--wb-ink-2)]">
               <span className="font-semibold text-[var(--wb-ink)]">
-                Meanwhile your sales records are full of people who&apos;ve already done a deal with
-                you and know where you are.
+                They already know you and where you are.
               </span>{" "}
-              When they&apos;re ready to change their car, they hear nothing from you, because
-              nobody on the team has time to work through the old sales list. So they buy from
-              whoever reaches them first.
+              When they&apos;re ready to change their car, they hear nothing, because nobody on the
+              team has time to work through the old sales list. So they buy from whoever reaches
+              them first.
             </p>
           </div>
         </div>
+        <p className="mt-6 text-xs text-[var(--wb-ink-2)]">Example customers are illustrative.</p>
       </div>
     </section>
   );
@@ -706,11 +767,170 @@ function HowItWorks() {
             </li>
           ))}
         </ol>
+        <EmailSequence />
         <p className="mt-10 text-xs text-[var(--wb-ink-2)]">
           Examples. Customers and emails are illustrative.
         </p>
       </div>
     </section>
+  );
+}
+
+/**
+ * One customer's sequence, played once as it scrolls into view: two emails go,
+ * the reply lands, the third is cancelled. Renders fully visible by default
+ * (no JS, reduced motion, or already on screen); only arms the reveal when the
+ * panel starts below the fold.
+ */
+function EmailSequence() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<"still" | "armed" | "play">("still");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return;
+    setPhase("armed");
+    // IntersectionObserver plus a scroll check, so the reveal can never strand
+    // the panel invisible if one of them doesn't fire.
+    let done = false;
+    const play = () => {
+      if (done) return;
+      done = true;
+      setPhase("play");
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.75) play();
+    };
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && play(), {
+      threshold: 0.35,
+    });
+    io.observe(el);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const steps: {
+    kind: "sent" | "reply" | "stopped";
+    label: string;
+    title: string;
+    note?: string;
+  }[] = [
+    { kind: "sent", label: "Email 1 · Sent", title: "Still enjoying the Qashqai?" },
+    { kind: "sent", label: "Email 2 · Sent", title: "A quick one about your Qashqai" },
+    {
+      kind: "reply",
+      label: "Daniel replied",
+      title: "“Good timing. Can I pop in on Saturday?”",
+      note: "Lands in your inbox",
+    },
+    {
+      kind: "stopped",
+      label: "Email 3 · Not sent",
+      title: "Stopped, because Daniel replied",
+    },
+  ];
+
+  return (
+    <div ref={ref} data-seq={phase} className="mt-16 rounded-2xl bg-[#E8EDEA] p-6 sm:p-10">
+      <h3 className="text-2xl font-semibold tracking-[-0.025em] sm:text-[1.75rem]">
+        One customer&apos;s month
+      </h3>
+      <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-[var(--wb-ink-2)]">
+        Daniel gets a short sequence of emails. He replies after the second, so the third never
+        sends and the conversation is yours.
+      </p>
+
+      <ol className="relative mt-10 grid gap-5 md:grid-cols-4 md:gap-5">
+        {/* The thread that joins the steps: across on desktop, down on mobile. */}
+        <span
+          className="absolute left-[17px] top-2 bottom-2 w-0.5 bg-[#CBD3D7] md:left-2 md:right-2 md:top-[17px] md:bottom-auto md:h-0.5 md:w-auto"
+          aria-hidden
+        >
+          <span className="wb-thread block h-full w-full bg-[var(--wb-ink-2)]" />
+        </span>
+
+        {steps.map((s, i) => (
+          <li
+            key={s.label}
+            className="wb-step relative flex gap-4 md:flex-col md:gap-4"
+            style={{ "--d": `${[150, 600, 1150, 1650][i]}ms` } as CSSProperties}
+          >
+            <span
+              className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                s.kind === "sent"
+                  ? "bg-[var(--wb-ink)] text-white"
+                  : s.kind === "reply"
+                    ? "bg-[var(--wb-amber)] text-[var(--wb-ink)]"
+                    : "border-2 border-dashed border-[#A9B4BC] bg-[#E8EDEA] text-[var(--wb-ink-2)]"
+              }`}
+              aria-hidden
+            >
+              {s.kind === "sent" ? (
+                <Check className="h-4 w-4" />
+              ) : s.kind === "reply" ? (
+                <Reply className="h-4 w-4" />
+              ) : (
+                <Ban className="h-4 w-4" />
+              )}
+            </span>
+            <div
+              className={`min-w-0 flex-1 rounded-xl p-4 ${
+                s.kind === "stopped"
+                  ? "border-2 border-dashed border-[#A9B4BC]"
+                  : s.kind === "reply"
+                    ? "bg-white shadow-[0_2px_4px_rgba(11,26,38,0.06),0_18px_36px_-12px_rgba(11,26,38,0.28)]"
+                    : "bg-white shadow-[0_1px_2px_rgba(11,26,38,0.06),0_12px_28px_-14px_rgba(11,26,38,0.25)]"
+              }`}
+            >
+              <p
+                className={`text-xs font-semibold ${
+                  s.kind === "reply" ? "text-[#8A5C00]" : "text-[var(--wb-ink-2)]"
+                }`}
+              >
+                {s.label}
+              </p>
+              <p
+                className={`mt-1 text-[15px] leading-snug ${
+                  s.kind === "stopped" ? "text-[var(--wb-ink-2)]" : "font-semibold"
+                }`}
+              >
+                {s.title}
+              </p>
+              {s.note && (
+                <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[var(--wb-ink-2)]">
+                  <Check className="h-3.5 w-3.5" aria-hidden />
+                  {s.note}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <style>{`
+        [data-seq="armed"] .wb-step { opacity: 0.001; transform: translateY(14px); filter: blur(4px); }
+        [data-seq="armed"] .wb-thread { transform: scale(0); }
+        [data-seq="play"] .wb-step { animation: wb-step-in 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--d) both; }
+        [data-seq="play"] .wb-thread { animation: wb-thread-in 1900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
+        .wb-thread { transform-origin: top left; }
+        @media (max-width: 767px) { [data-seq] .wb-thread { --wb-thread-from: scaleY(0); } }
+        @media (min-width: 768px) { [data-seq] .wb-thread { --wb-thread-from: scaleX(0); } }
+        @keyframes wb-step-in {
+          from { opacity: 0.001; transform: translateY(14px); filter: blur(4px); }
+          to { opacity: 1; transform: none; filter: none; }
+        }
+        @keyframes wb-thread-in {
+          from { transform: var(--wb-thread-from); }
+          to { transform: none; }
+        }
+      `}</style>
+    </div>
   );
 }
 
@@ -760,7 +980,6 @@ function Outcomes() {
               </div>
             ))}
           </dl>
-          <TimeSaved />
         </div>
       </div>
     </section>
@@ -772,55 +991,67 @@ function Outcomes() {
    Shown here for a 30-car dealer at the same ratio. */
 const TIME_EXAMPLE = { carsPerMonth: 30, emailsPerMonth: 30 * 15, minutesPerEmail: 3 };
 
-function TimeSaved() {
+/** The page's dark mid-point: the time Wynback gives back, set as a comparison. */
+function TimeBand() {
   const { carsPerMonth, emailsPerMonth, minutesPerEmail } = TIME_EXAMPLE;
   const manualMinutes = emailsPerMonth * minutesPerEmail;
   const hours = Math.floor(manualMinutes / 60);
   const mins = manualMinutes % 60;
   const manualLabel = mins ? `${hours} hrs ${mins} min` : `${hours} hrs`;
   return (
-    <figure className="mt-4 rounded-2xl border border-[var(--wb-line)] bg-[var(--wb-wash)] p-7 sm:p-8">
-      <h3 className="text-lg font-semibold tracking-[-0.015em]">The time it gives back</h3>
-      <p className="mt-1.5 leading-relaxed text-[var(--wb-ink-2)]">
-        Most dealers know they should keep in touch with past customers. Hardly any manage it
-        every month, because there&apos;s always a car to sell or a customer on the forecourt
-        first.
-      </p>
-      <p className="mt-3 leading-relaxed text-[var(--wb-ink-2)]">
-        A dealer selling {carsPerMonth} cars a month sends about {emailsPerMonth} emails a month
-        through Wynback. Writing and sending those by hand would take{" "}
-        <span className="font-semibold text-[var(--wb-ink)]">over {hours} hours</span> of
-        someone&apos;s month.
-      </p>
-      <div className="mt-6 space-y-4">
+    <section className="bg-[var(--wb-ink)] text-white" aria-labelledby="time-heading">
+      <div
+        className={`${container} grid gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20`}
+      >
         <div>
-          <div className="flex items-baseline justify-between gap-3 text-sm">
-            <span className="font-medium">By hand</span>
-            <span className="font-semibold">{manualLabel}</span>
-          </div>
-          <div className="mt-1.5 h-2.5 rounded-full bg-[var(--wb-ink-2)]" aria-hidden />
-          <p className="mt-1 text-xs text-[var(--wb-ink-2)]">
-            {emailsPerMonth} emails &times; {minutesPerEmail} minutes
+          <h2
+            id="time-heading"
+            className="max-w-[22ch] text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.035em] text-balance sm:text-[3.25rem]"
+          >
+            Over {hours} hours of emails a month. Under 10 minutes of yours.
+          </h2>
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-[#C3CDD3]">
+            Most dealers know they should keep in touch with past customers. Hardly any manage it
+            every month, because there&apos;s always a car to sell or a customer on the forecourt
+            first.
+          </p>
+          <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-[#C3CDD3]">
+            A dealer selling {carsPerMonth} cars a month sends about {emailsPerMonth} emails a month
+            through Wynback. Wynback does the writing and sending.
           </p>
         </div>
-        <div>
-          <div className="flex items-baseline justify-between gap-3 text-sm">
-            <span className="font-medium">With Wynback</span>
-            <span className="font-semibold">Under 10 min</span>
+        <figure>
+          <div>
+            <p className="text-[15px] font-medium text-[#C3CDD3]">By hand</p>
+            <p className="mt-1 text-[2.75rem] font-semibold leading-none tracking-[-0.03em] sm:text-[3.5rem]">
+              {manualLabel}
+            </p>
+            <div className="mt-4 h-3 rounded-full bg-[#C3CDD3]" aria-hidden />
+            <p className="mt-2 text-sm text-[#93A1AB]">
+              {emailsPerMonth} emails &times; {minutesPerEmail} minutes each
+            </p>
           </div>
-          <div className="mt-1.5 h-2.5 rounded-full bg-[var(--wb-line)]" aria-hidden>
-            <div
-              className="h-full rounded-full bg-[var(--wb-ink)]"
-              style={{ width: `${Math.max((10 / manualMinutes) * 100, 2)}%` }}
-            />
+          <div className="mt-10">
+            <p className="text-[15px] font-medium text-[#C3CDD3]">With Wynback</p>
+            <p className="mt-1 text-[2.75rem] font-semibold leading-none tracking-[-0.03em] sm:text-[3.5rem]">
+              Under 10 min
+            </p>
+            <div className="mt-4 h-3 rounded-full bg-white/10" aria-hidden>
+              <div
+                className="h-full rounded-full bg-white"
+                style={{ width: `${Math.max((10 / manualMinutes) * 100, 2)}%` }}
+              />
+            </div>
+            <p className="mt-2 text-sm text-[#93A1AB]">
+              Checking the emails, if you choose to. On autopilot, just the replies.
+            </p>
           </div>
-          <p className="mt-1 text-xs text-[var(--wb-ink-2)]">Checking the emails, if you choose to</p>
-        </div>
+          <figcaption className="mt-10 text-xs text-[#93A1AB]">
+            Example based on {minutesPerEmail} minutes to write and send each email by hand.
+          </figcaption>
+        </figure>
       </div>
-      <figcaption className="mt-5 text-xs text-[var(--wb-ink-2)]">
-        Example based on {minutesPerEmail} minutes to write and send each email by hand.
-      </figcaption>
-    </figure>
+    </section>
   );
 }
 
@@ -899,34 +1130,50 @@ function Pricing() {
       <div className={container}>
         <h2 className={h2}>Pricing</h2>
         <p className={`${lead} mt-4`}>
-          One monthly price, set by how many cars you have in stock. Setup is free and you can cancel
-          anytime.
+          One monthly price, set by how many cars you have in stock. Setup is free and you can
+          cancel anytime.
         </p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {plans.map((p) => (
-            <div
-              key={p.name}
-              className="flex flex-col rounded-2xl border border-[var(--wb-line)] bg-white p-7 sm:p-8"
-            >
-              <h3 className="text-lg font-semibold">{p.name}</h3>
-              <p className="mt-4 flex items-baseline gap-1.5">
-                <span className="text-5xl font-semibold tracking-[-0.035em]">£{p.price}</span>
-                <span className="text-base text-[var(--wb-ink-2)]">a month</span>
-              </p>
-              <p className="mt-5 border-t border-[var(--wb-line)] pt-5 text-base font-medium">
-                {p.stock}
-              </p>
-              <div className="mt-auto pt-8">
-                <DemoButton
-                  location={`pricing_${p.name.toLowerCase()}`}
-                  tone="outline"
-                  className="w-full"
+        <div className="mt-12 grid gap-6 md:grid-cols-3 md:items-stretch">
+          {plans.map((p, i) => {
+            // The middle plan carries the visual weight; no claim is attached to it.
+            const featured = i === 1;
+            return (
+              <div
+                key={p.name}
+                className={`flex flex-col rounded-2xl p-7 sm:p-8 ${
+                  featured
+                    ? "bg-[var(--wb-ink)] text-white shadow-[0_1px_2px_rgba(11,26,38,0.12),0_28px_56px_-20px_rgba(11,26,38,0.45)] md:-my-5 md:py-12"
+                    : "border border-[var(--wb-line)] bg-white"
+                }`}
+              >
+                <h3 className="text-lg font-semibold">{p.name}</h3>
+                <p className="mt-4 flex items-baseline gap-1.5">
+                  <span className="text-5xl font-semibold tracking-[-0.035em]">£{p.price}</span>
+                  <span
+                    className={`text-base ${featured ? "text-[#C3CDD3]" : "text-[var(--wb-ink-2)]"}`}
+                  >
+                    a month
+                  </span>
+                </p>
+                <p
+                  className={`mt-5 border-t pt-5 text-base font-medium ${
+                    featured ? "border-white/15" : "border-[var(--wb-line)]"
+                  }`}
                 >
-                  Book a demo
-                </DemoButton>
+                  {p.stock}
+                </p>
+                <div className="mt-auto pt-8">
+                  <DemoButton
+                    location={`pricing_${p.name.toLowerCase()}`}
+                    tone={featured ? "green" : "outline"}
+                    className="w-full"
+                  >
+                    Book a demo
+                  </DemoButton>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <div className="mt-10 rounded-2xl bg-[var(--wb-wash)] p-7 sm:p-8">
           <h3 className="text-[15px] font-semibold">Every plan includes</h3>
@@ -986,8 +1233,8 @@ function Faq() {
       a: (
         <>
           <p>
-            £99, £149 or £199 a month, depending on how many cars you have in stock. Setup is
-            free, and you can cancel anytime with no notice period.
+            £99, £149 or £199 a month, depending on how many cars you have in stock. Setup is free,
+            and you can cancel anytime with no notice period.
           </p>
         </>
       ),
@@ -996,9 +1243,10 @@ function Faq() {
       q: "We already have a CRM. Why would we need this?",
       a: (
         <p>
-          Keep your CRM. Wynback works from your past sales records, so there&apos;s nothing
-          to connect. Each month it picks out who to contact, writes the emails to get them talking, and
-          sends replies to your inbox. That&apos;s the work a CRM usually leaves to your sales team.
+          Keep your CRM. Wynback works from your past sales records, so there&apos;s nothing to
+          connect. Each month it picks out who to contact, writes the emails to get them talking,
+          and sends replies to your inbox. That&apos;s the work a CRM usually leaves to your sales
+          team.
         </p>
       ),
     },
