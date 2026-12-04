@@ -1,109 +1,148 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import {
-  Menu,
-  X,
-  ArrowRight,
-  Check,
-  Minus,
-  Plus,
-  Flame,
-  Reply,
-  Calculator,
-  Quote,
-  Clock,
-} from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-
-import logo from "@/assets/wynback-logo.png.asset.json";
-import dealerImg from "@/assets/dealer-forecourt.png.asset.json";
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { ArrowRight, Check, FileSpreadsheet, Menu, Reply, X } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 const DEMO_URL = "https://calendar.app.google/tjezLnaDgZ53Dhc78";
+const CTA_LABEL = "See how many sales are in your database";
+
+const PAGE_TITLE = "Wynback | Sell again to customers who've bought from you";
+const META_DESCRIPTION =
+  "Wynback automates your dealership's prospecting. Each month it finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment.";
 
 export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Wynback — Sell more cars. Make more profit." },
-      {
-        name: "description",
-        content:
-          "One extra deal covers an entire year of Wynback. Wynback emails each past customer at the moments they're most likely to change car and puts their replies in your inbox — saving up to 19 hours of manual chasing a month. Built for UK independent car dealers.",
-      },
-      { property: "og:title", content: "Wynback — Sell more cars. Make more profit." },
-      {
-        property: "og:description",
-        content:
-          "One extra deal covers an entire year of Wynback. Personal emails at 12–60 month ownership milestones, replies straight to your inbox. From £99/month, free setup.",
-      },
+      { title: PAGE_TITLE },
+      { name: "description", content: META_DESCRIPTION },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: META_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
 });
 
-function DemoLink({
+/* ------------------------------------------------------------------ */
+/* Tokens (scoped to the landing page; the app keeps its own theme)    */
+/* ------------------------------------------------------------------ */
+
+const tokens = {
+  "--wb-ink": "#0B1A26",
+  "--wb-ink-2": "#41505D",
+  "--wb-line": "#E2E7E5",
+  "--wb-wash": "#F4F7F5",
+  "--wb-green": "#0E6B4F",
+  "--wb-green-hover": "#0A5A42",
+  "--wb-green-tint": "#E6F2EC",
+  "--wb-amber": "#F4B740",
+  "--wb-amber-tint": "#FDF3DC",
+  // Re-point shared UI primitives (slider, focus rings) at the landing palette.
+  "--primary": "#0E6B4F",
+  "--ring": "#0E6B4F",
+  fontFamily: '"Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+} as CSSProperties;
+
+const container = "mx-auto w-full max-w-[1160px] px-5 sm:px-8";
+// Section rhythm: the counter band runs tight; statement sections get more air.
+const space = {
+  tight: "py-16 sm:py-20",
+  base: "py-20 sm:py-28",
+  open: "py-24 sm:py-36",
+};
+const h2 =
+  "text-[2rem] leading-[1.1] sm:text-[2.75rem] font-semibold tracking-[-0.03em] text-[var(--wb-ink)] text-balance";
+const lead = "text-lg leading-relaxed text-[var(--wb-ink-2)] max-w-[60ch]";
+
+/* ------------------------------------------------------------------ */
+/* Shared pieces                                                       */
+/* ------------------------------------------------------------------ */
+
+function DemoButton({
   location,
-  children,
-  className,
-  variant = "default",
-  size = "lg",
-  onClick,
+  children = CTA_LABEL,
+  tone = "green",
+  className = "",
 }: {
   location: string;
-  children: ReactNode;
+  children?: ReactNode;
+  tone?: "green" | "light" | "outline";
   className?: string;
-  variant?: "default" | "outline" | "secondary";
-  size?: "default" | "sm" | "lg";
-  onClick?: () => void;
 }) {
+  const tones = {
+    green:
+      "bg-[var(--wb-green)] text-white hover:bg-[var(--wb-green-hover)] shadow-[0_1px_2px_rgba(11,26,38,0.12),0_4px_12px_-2px_rgba(14,107,79,0.35)] focus-visible:outline-[var(--wb-green)]",
+    light:
+      "bg-white text-[var(--wb-ink)] hover:bg-[var(--wb-green-tint)] focus-visible:outline-white",
+    outline:
+      "bg-white text-[var(--wb-ink)] border border-[var(--wb-line)] hover:border-[var(--wb-ink)] focus-visible:outline-[var(--wb-green)]",
+  };
   return (
-    <Button asChild size={size} variant={variant} className={className}>
-      <a
-        href={DEMO_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => {
-          trackEvent("book_demo_clicked", { location });
-          onClick?.();
-        }}
-      >
-        {children}
-      </a>
-    </Button>
+    <a
+      href={DEMO_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackEvent("book_demo_clicked", { location })}
+      className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-5 py-3 text-center text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${tones[tone]} ${className}`}
+    >
+      <span>{children}</span>
+      <ArrowRight
+        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+        aria-hidden
+      />
+    </a>
   );
 }
 
-const ctaClass = "h-12 px-8 text-base shadow-lg shadow-primary/25";
-
-function Eyebrow({ children }: { children: ReactNode }) {
+/** The Wynback logo: the gauge mark (from public/brand/wynback-mark.svg) plus the name set live in Hanken Grotesk, as in wynback-logo.svg. */
+function Wordmark() {
   return (
-    <span className="inline-flex items-center gap-3 text-xs font-semibold text-primary uppercase tracking-[0.25em]">
-      <span className="hidden lg:inline-block h-px w-8 bg-primary/60" />
-      {children}
+    <span className="inline-flex items-center gap-2 text-[20px] font-semibold tracking-[-0.03em] text-[var(--wb-ink)]">
+      <svg
+        viewBox="0 0 100 100"
+        className="h-9 w-9"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        <path d="M18.82 77 A36 36 0 1 1 81.18 77" stroke="#0E6B4F" strokeWidth="8" />
+        <circle cx="25" cy="59" r="3.5" fill="#0E6B4F" />
+        <circle cx="32.32" cy="41.32" r="3.5" fill="#0E6B4F" />
+        <circle cx="50" cy="34" r="3.5" fill="#0E6B4F" />
+        <circle cx="75" cy="59" r="3.5" fill="#0E6B4F" />
+        <circle cx="67.68" cy="41.32" r="6" fill="#F4B740" />
+        <path d="M50 59 L61.31 47.69" stroke="#0B1A26" strokeWidth="6" />
+        <circle cx="50" cy="59" r="7" fill="#0B1A26" />
+      </svg>
+      Wynback
     </span>
   );
 }
 
-function SectionHead({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
-  return (
-    <div className="mb-14 lg:mb-20 text-center max-w-3xl mx-auto lg:max-w-none lg:text-left lg:grid lg:grid-cols-12 lg:gap-12 lg:items-end">
-      <div className="lg:col-span-7">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="mt-4 text-3xl md:text-4xl lg:text-[3.25rem] font-semibold leading-[1.05] text-foreground text-balance">{title}</h2>
-      </div>
-      {intro && <p className="mt-4 lg:mt-0 lg:col-span-5 text-lg text-muted-foreground leading-relaxed">{intro}</p>}
-    </div>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
 
 function Landing() {
   const navigate = useNavigate();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [showSticky, setShowSticky] = useState(false);
 
   useEffect(() => {
@@ -117,7 +156,7 @@ function Landing() {
     const onScroll = () => {
       const doc = document.documentElement;
       const scrollTop = window.scrollY || doc.scrollTop;
-      setShowSticky(scrollTop > 700);
+      setShowSticky(scrollTop > 600);
       const height = doc.scrollHeight - doc.clientHeight;
       if (height <= 0) return;
       const pct = Math.min(100, Math.round((scrollTop / height) * 100));
@@ -134,882 +173,865 @@ function Landing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
-      <Header mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
+    <div
+      style={tokens}
+      className="min-h-screen bg-white text-[var(--wb-ink)] antialiased selection:bg-[#D5DDE3] selection:text-[var(--wb-ink)] [font-variant-numeric:tabular-nums] [&_:is(h1,h2,h3)]:font-['Hanken_Grotesk',ui-sans-serif,system-ui,sans-serif]"
+    >
+      <Header />
       <main>
-        <HeroSection />
-        <NumbersSection />
-        <ProblemSection />
-        <SolutionSection />
-        <EmailsSection />
-        <HowItWorksSection />
-        <ComparisonSection />
-        <CalculatorSection />
-        <PricingSection />
-        <FounderSection />
-        <FAQSection />
-        <FinalCTASection />
+        <Hero />
+        <Counter />
+        <Problem />
+        <HowItWorks />
+        <Outcomes />
+        <Proof />
+        <Pricing />
+        <Faq />
+        <FinalCta />
       </main>
       <Footer />
-      <div
-        className={`md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur p-3 transition-transform ${
-          showSticky ? "translate-y-0" : "translate-y-full"
-        }`}
-      >
-        <DemoLink location="mobile_sticky" className="w-full h-12 text-base">
-          Book a 20-minute demo <ArrowRight className="h-4 w-4" />
-        </DemoLink>
-      </div>
+      <StickyCta visible={showSticky} />
+      <style>{`
+        html { scrollbar-color: #A9B4BC #F4F7F5; scrollbar-width: thin; }
+        html::-webkit-scrollbar { width: 10px; }
+        html::-webkit-scrollbar-track { background: #F4F7F5; }
+        html::-webkit-scrollbar-thumb { background: #A9B4BC; border-radius: 9999px; border: 2px solid #F4F7F5; }
+        html::-webkit-scrollbar-thumb:hover { background: #41505D; }
+      `}</style>
     </div>
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Header                                                              */
+/* ------------------------------------------------------------------ */
+
 const navLinks = [
   { href: "#how-it-works", label: "How it works" },
-  { href: "#emails", label: "The emails" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#calculator", label: "ROI" },
   { href: "#faq", label: "FAQ" },
 ];
 
-function Header({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileOpen: (o: boolean) => void }) {
+function Header() {
+  const [open, setOpen] = useState(false);
+  const linkClass =
+    "text-[15px] font-medium text-[var(--wb-ink-2)] transition-colors hover:text-[var(--wb-ink)]";
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center">
-          <img src={logo.url} alt="Wynback" className="h-8 w-auto object-contain" />
+    <header className="sticky top-0 z-40 border-b border-[var(--wb-line)] bg-white/90 backdrop-blur-md">
+      <div className={`${container} flex h-16 items-center justify-between`}>
+        <Link to="/" aria-label="Wynback home">
+          <Wordmark />
         </Link>
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a key={l.href} href={l.href} className={linkClass}>
               {l.label}
             </a>
           ))}
-          <Link to="/contact" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+          <Link to="/contact" className={linkClass}>
             Contact
           </Link>
-          <DemoLink location="header_nav" size="sm" className="ml-2">Book a demo</DemoLink>
+          <Link to="/auth" search={{ next: undefined }} className={linkClass}>
+            Log in
+          </Link>
+          <DemoButton location="header" className="min-h-10 py-2 text-sm">
+            Book a demo
+          </DemoButton>
         </nav>
         <button
-          className="md:hidden p-2 rounded-md hover:bg-accent transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          type="button"
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--wb-ink)] md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
-      {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-card px-4 py-4 flex flex-col gap-1">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block px-3 py-3 rounded-md text-base font-medium hover:bg-accent">
-              {l.label}
-            </a>
-          ))}
-          <Link to="/contact" onClick={() => setMobileOpen(false)} className="block px-3 py-3 rounded-md text-base font-medium hover:bg-accent">
-            Contact
-          </Link>
-          <DemoLink location="mobile_nav" className="w-full mt-2" onClick={() => setMobileOpen(false)}>Book a demo</DemoLink>
-        </div>
+      {open && (
+        <nav className="border-t border-[var(--wb-line)] bg-white md:hidden" aria-label="Mobile">
+          <div className={`${container} flex flex-col py-3`}>
+            {[
+              ...navLinks,
+              { href: "/contact", label: "Contact" },
+              { href: "/auth", label: "Log in" },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="py-3 text-base font-medium text-[var(--wb-ink)]"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </nav>
       )}
     </header>
   );
 }
 
-function HeroSection() {
-  return (
-    <section className="relative overflow-hidden bg-background">
-      <div className="absolute inset-x-0 top-[42vh] bottom-0 md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[60%]">
-        <img src={dealerImg.url} alt="Dealership forecourt at sunset" className="h-full w-full object-cover object-right" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 via-45% to-transparent md:bg-gradient-to-r md:via-background/30 md:via-50%" />
-      </div>
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div
+        className={`${container} grid items-center gap-16 pb-24 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-24`}
+      >
         <div>
-          <p className="text-xs md:text-sm font-medium tracking-[0.25em] uppercase text-muted-foreground">For UK independent car dealers</p>
-          <h1 className="mt-5 text-[2.35rem] sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[0.98] text-foreground">
-            <span className="block">Sell more cars.</span>
-            <span className="block">Make more profit<span className="text-primary">.</span></span>
+          <p className="mb-5 text-[15px] font-semibold text-[var(--wb-ink-2)]">
+            Automated prospecting for UK used-car dealers
+          </p>
+          <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance sm:text-[3.6rem] lg:text-[4.1rem]">
+            You&apos;ve sold to them before. <span>Sell to them again.</span>
           </h1>
-          <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            <span className="font-semibold text-foreground">One extra deal covers an entire year of Wynback.</span> Wynback emails each past customer at the moments they&apos;re most likely to change car, from 12 to 60 months after they bought, and puts their replies in your inbox.
+          <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-[var(--wb-ink-2)] sm:text-xl">
+            Every month, Wynback finds the past customers most likely to change their car, and its
+            AI writes them emails in your name, designed to get a reply. Check them first or put it
+            on autopilot.
           </p>
-          <p className="mt-4 inline-flex flex-wrap items-center gap-x-2 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-base font-medium text-foreground">
-            <Clock className="h-5 w-5 shrink-0 text-primary" />
-            Saves up to 19 hours of manual chasing a month — for under 10 minutes of your time.
+          <DemoButton location="hero" className="mt-9 w-full sm:w-auto" />
+          <p className="mt-4 text-[15px] text-[var(--wb-ink-2)]">
+            20-minute call. Free setup. Cancel anytime.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <DemoLink location="hero" className="h-14 px-7 text-base rounded-xl shadow-lg">
-              Book a 20-minute demo <ArrowRight className="h-5 w-5" />
-            </DemoLink>
-            <Button asChild size="lg" variant="outline" className="h-14 px-7 text-base rounded-xl bg-background/80">
-              <a href="#emails">See the emails</a>
-            </Button>
+        </div>
+        <HeroMock />
+      </div>
+    </section>
+  );
+}
+
+function HeroMock() {
+  return (
+    <figure className="relative mx-auto w-full max-w-[540px]">
+      <div
+        className="absolute -inset-6 -z-10 rounded-[28px] bg-[var(--wb-wash)] sm:-inset-10"
+        aria-hidden
+      />
+
+      <div className="relative">
+        <div className="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(11,26,38,0.06),0_24px_48px_-16px_rgba(11,26,38,0.22)]">
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--wb-line)] px-5 py-3.5">
+            <span className="text-sm font-semibold">This month&apos;s customers</span>
+            <span className="rounded-full bg-[var(--wb-wash)] px-2.5 py-1 text-xs font-semibold text-[var(--wb-ink-2)]">
+              38 to contact
+            </span>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {["Free setup, done for you", "Starts from a CSV", "Cancel anytime"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/90 px-3 py-1.5 text-sm font-medium text-foreground shadow-sm backdrop-blur-sm">
-                <Check className="h-4 w-4 shrink-0 text-primary" />{t}
+
+          <ul className="divide-y divide-[var(--wb-line)] text-sm">
+            {[
+              { n: "Emma Clarke", c: "Bought a BMW 3 Series", active: true },
+              { n: "Daniel Okafor", c: "Bought a Nissan Qashqai" },
+              { n: "Sophie Turner", c: "Bought a Ford Kuga" },
+            ].map((r) => (
+              <li
+                key={r.n}
+                className={`flex items-center justify-between px-5 py-3 ${r.active ? "bg-[var(--wb-wash)]" : ""}`}
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--wb-wash)] text-xs font-semibold text-[var(--wb-ink-2)]"
+                    aria-hidden
+                  >
+                    {r.n
+                      .split(" ")
+                      .map((p) => p[0])
+                      .join("")}
+                  </span>
+                  <div>
+                    <p className="font-medium">{r.n}</p>
+                    <p className="text-[13px] text-[var(--wb-ink-2)]">{r.c}</p>
+                  </div>
+                </div>
+                {r.active && (
+                  <span className="text-xs font-semibold text-[var(--wb-ink-2)]">Approved</span>
+                )}
               </li>
             ))}
           </ul>
-        </div>
-        <HeroEmail />
-      </div>
-    </section>
-  );
-}
 
-function HeroEmail() {
-  return (
-    <div className="relative max-w-md w-full md:ml-auto space-y-3">
-      <div className="rounded-2xl border border-border bg-card/95 backdrop-blur shadow-2xl p-5">
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Sent automatically · 36 months after purchase</span>
-          <span className="rounded-full bg-muted px-2 py-0.5">Example</span>
+          <div className="border-t border-[var(--wb-line)] bg-[var(--wb-wash)] px-5 pb-[4.5rem] pt-5">
+            <p className="text-[13px] text-[var(--wb-ink-2)]">
+              From{" "}
+              <span className="font-medium text-[var(--wb-ink)]">James at Whitfield Motors</span> to
+              Emma
+            </p>
+            <p className="mt-1.5 font-semibold">How&apos;s the 3 Series treating you?</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--wb-ink-2)]">
+              Hi Emma, I wanted to check in and see how you&apos;re getting on with the car. If
+              you&apos;ve started thinking about what&apos;s next, I&apos;d be glad to help.
+            </p>
+          </div>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">From <span className="text-foreground font-medium">James at Whitfield Motors</span> to <span className="text-foreground font-medium">Emma Clarke</span></p>
-        <p className="mt-2 font-semibold text-foreground">Checking in — how&apos;s the 3 Series?</p>
-        <div className="mt-2 space-y-2 text-sm text-muted-foreground leading-relaxed">
-          <p>Hi Emma,</p>
-          <p>It&apos;s been three years since you drove away in your BMW 3 Series, so I wanted to see how you&apos;re getting on with it.</p>
-          <p>Three years is when a lot of owners start thinking about what&apos;s next, so I wanted you to hear from us first. No rush at all.</p>
-        </div>
-      </div>
-      <div className="rounded-2xl border border-primary/30 bg-card/95 backdrop-blur shadow-xl p-5 md:ml-8">
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground"><Reply className="inline h-3.5 w-3.5 mr-1" />Emma replied · 3 hours later</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary px-2 py-0.5 text-[11px] font-semibold">Interested</span>
-        </div>
-        <p className="mt-2 text-sm text-foreground">&ldquo;Thanks for checking in &mdash; it&apos;s still going strong. We&apos;ve only just started talking about what&apos;s next though, so you&apos;ve timed it well.&rdquo;</p>
-      </div>
-    </div>
-  );
-}
 
-function NumbersSection() {
-  const [cars, setCars] = useState(20);
-  const clamp = (n: number) => Math.max(1, Math.min(500, n));
-  return (
-    <section className="py-16 bg-secondary/30 border-y border-border/60">
-      <div className="max-w-3xl mx-auto px-4 text-center">
-        <p className="text-lg font-medium text-foreground">How many cars do you sell a month?</p>
-        <div className="mt-4 inline-flex items-center gap-3 rounded-full border border-border bg-card p-1.5">
-          <button aria-label="Fewer" onClick={() => setCars((c) => clamp(c - 1))} className="h-10 w-10 rounded-full grid place-items-center hover:bg-accent"><Minus className="h-4 w-4" /></button>
-          <span className="w-12 text-2xl font-semibold tabular-nums">{cars}</span>
-          <button aria-label="More" onClick={() => setCars((c) => clamp(c + 1))} className="h-10 w-10 rounded-full grid place-items-center hover:bg-accent"><Plus className="h-4 w-4" /></button>
-        </div>
-        <p className="mt-6 text-2xl md:text-3xl font-semibold tracking-tight">
-          <span className="text-primary">{(cars * 6).toLocaleString()}</span> of your past customers hit a buying milestone every month.
-        </p>
-        <p className="mt-3 text-lg text-muted-foreground">
-          That&apos;s <span className="font-semibold text-foreground">{(cars * 72).toLocaleString()}</span> a year. Who&apos;s emailing them?
-        </p>
-        <p className="mt-4 text-xs text-muted-foreground">Six milestones from 12 to 60 months after purchase, once you have five years of sales history.</p>
-      </div>
-    </section>
-  );
-}
-
-function ProblemSection() {
-  const pains = [
-    { t: "The list never gets worked", b: "nobody has two spare days to go through it." },
-    { t: "Milestones pass unseen", b: "the finance ends and the life change happens without you." },
-    { t: "Every marketplace lead costs more", b: "and they're comparing you with every dealer nearby." },
-    { t: "Happy customers buy elsewhere", b: "because nobody got in touch when they were ready." },
-  ];
-  return (
-    <section className="py-16 md:py-24 lg:py-32 bg-ink text-ink-foreground">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
-        <div className="lg:col-span-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-ink-muted">The problem</p>
-          <h2 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-semibold leading-[1.08] text-balance">You know you should be in touch when past customers are ready to change car. <span className="mt-3 block italic text-ink-muted">You don&apos;t have two days a month to do it consistently.</span></h2>
-        </div>
-        <div className="lg:col-span-6 lg:pt-10">
-          <ol className="border-t border-ink-border">
-            {pains.map((p, i) => (
-              <li key={p.t} className="flex gap-5 border-b border-ink-border py-5">
-                <span className="font-display text-sm text-ink-muted tabular-nums pt-0.5">0{i + 1}</span>
-                <p className="leading-snug"><span className="font-semibold">{p.t}</span> <span className="text-ink-muted">{p.b}</span></p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 font-display text-xl lg:text-2xl leading-snug">
-            Two days a month, every month — <span className="italic text-ink-muted">and that&apos;s only if you never miss one.</span>{" "}
-            Wynback does the lot in under 10 minutes.
+        {/* The page's one authored moment: the reply arriving. */}
+        <div className="wb-reply absolute -bottom-10 left-4 right-4 rounded-xl bg-white p-4 shadow-[0_2px_4px_rgba(11,26,38,0.06),0_18px_36px_-12px_rgba(11,26,38,0.28)] sm:-right-6 sm:left-auto sm:w-[330px]">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
+              <Reply className="h-4 w-4 text-[#8A5C00]" aria-hidden />
+              Emma replied
+            </span>
+            <span className="rounded-full bg-[var(--wb-amber)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[var(--wb-ink)]">
+              Interested
+            </span>
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--wb-ink)]">
+            &ldquo;Funny you should ask. We&apos;ve been talking about changing. What have you got
+            in?&rdquo;
           </p>
         </div>
       </div>
-    </section>
+
+      <figcaption className="mt-14 text-xs text-[var(--wb-ink-2)] sm:text-right">
+        Example. Customers, dealer and emails are illustrative.
+      </figcaption>
+
+      <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .wb-reply { animation: wb-reply-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both; }
+          @keyframes wb-reply-in {
+            from { transform: translateY(14px) scale(0.98); filter: blur(4px); opacity: 0.001; }
+            to { transform: none; filter: none; opacity: 1; }
+          }
+        }
+      `}</style>
+    </figure>
   );
 }
 
-function SolutionSection() {
-  const ms = [
-    { m: 12, t: "Check-in", why: "the new-car shine has worn off and they've started noticing what else is out there." },
-    { m: 18, t: "Life changes", why: "a new job, a baby or a move, and the car they bought stops fitting the life they've got." },
-    { m: 24, t: "2-year deal ends", why: "the agreement is up, and part-exchange looks easier than another payment." },
-    { m: 36, t: "PCP ends", hi: true, why: "the balloon payment lands. They settle it or hand the car back, and either way they're buying again." },
-    { m: 48, t: "4-year deal ends", why: "the warranty is gone, repair bills start to loom and a newer car looks cheaper to run." },
-    { m: 60, t: "Ready for newer", why: "five years of servicing and tax are climbing, while the car still trades well enough to put towards something newer." },
-  ];
+/* ------------------------------------------------------------------ */
+/* Counter                                                             */
+/* ------------------------------------------------------------------ */
+
+function Counter() {
+  const [cars, setCars] = useState(30);
+  const [years, setYears] = useState(5);
+  const total = cars * 12 * years;
+  const shown = useTweenedNumber(total);
+
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-paper">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
-        <div className="text-center lg:text-left lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow>The solution</Eyebrow>
-          <h2 className="mt-4 text-2xl md:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-balance">
-            Wynback tracks every customer&apos;s ownership milestones, then uses AI to write each one a personal email.
-          </h2>
-          <p className="mx-auto lg:mx-0 mt-5 max-w-2xl text-base lg:text-lg text-muted-foreground text-balance">
-            Six milestones, from 12 to 60 months after they bought &mdash; checked automatically every
-            month, across your whole customer list.
+    <section className="border-y border-[var(--wb-line)] bg-[var(--wb-wash)]">
+      <div
+        className={`${container} grid gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-20`}
+      >
+        <div>
+          <h2 className={h2}>How many past customers are sitting in your database?</h2>
+          <p className={`${lead} mt-4`}>
+            Move the sliders. Everyone in this number has already bought a car from you.
           </p>
-          <div className="hidden lg:block mt-10">
-            <DemoLink location="solution" className="h-12 px-8 text-base rounded-full">
-              Book a demo <ArrowRight className="h-4 w-4" />
-            </DemoLink>
+          <div className="mt-10 space-y-8">
+            <SliderRow
+              label="Cars you sell a month"
+              value={cars}
+              min={5}
+              max={200}
+              step={5}
+              onChange={setCars}
+            />
+            <SliderRow
+              label="Years of sales records"
+              value={years}
+              min={1}
+              max={10}
+              step={1}
+              onChange={setYears}
+            />
           </div>
         </div>
-
-        <div className="lg:col-span-7">
-          {/* Mobile / tablet: compact grid + reasons */}
-          <div className="lg:hidden text-center">
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
-              {ms.map((x) => (
-                <div key={x.m} className={`rounded-xl border p-3 ${x.hi ? "border-primary bg-primary/10 ring-1 ring-primary/30" : "border-border bg-card"}`}>
-                  <div className="text-2xl font-bold text-primary leading-none">{x.m}</div>
-                  <div className="text-[10px] uppercase tracking-wide text-muted-foreground">months</div>
-                  <div className="mt-1.5 text-xs font-medium text-foreground leading-tight">{x.t}</div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-10 text-sm font-semibold text-foreground">Why they move at each one</p>
-            <div className="mx-auto mt-3 max-w-3xl overflow-hidden rounded-2xl border border-border bg-card text-left">
-              {ms.map((x) => (
-                <div key={x.m} className="flex items-start gap-3 border-b border-border/70 p-4 last:border-b-0">
-                  <span className={`mt-0.5 inline-flex h-7 shrink-0 items-center justify-center rounded-full px-2.5 text-[11px] font-bold ${x.hi ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"}`}>
-                    {x.m} mo
-                  </span>
-                  <p className="text-sm leading-snug text-muted-foreground">
-                    <span className="font-semibold text-foreground">{x.t}</span> &mdash; {x.why}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-8">
-              <DemoLink location="solution" className="h-12 px-8 text-base">
-                Book a demo <ArrowRight className="h-4 w-4" />
-              </DemoLink>
-            </div>
-          </div>
-
-          {/* Desktop: editorial timeline */}
-          <div className="hidden lg:block">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Why they move at each one</p>
-            <ol className="mt-6 border-t border-foreground/15">
-              {ms.map((x) => (
-                <li key={x.m} className={`grid grid-cols-[7rem_1fr] gap-6 border-b border-foreground/10 py-6 ${x.hi ? "relative" : ""}`}>
-                  {x.hi && <span className="absolute -left-6 top-6 bottom-6 w-1 rounded-full bg-primary" />}
-                  <div>
-                    <span className={`font-display text-5xl leading-none tabular-nums ${x.hi ? "text-primary" : "text-foreground"}`}>{x.m}</span>
-                    <span className="block mt-1 text-[11px] uppercase tracking-widest text-muted-foreground">months</span>
-                  </div>
-                  <div>
-                    <p className="text-lg font-semibold text-foreground">{x.t}{x.hi && <span className="ml-3 align-middle rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">Biggest moment</span>}</p>
-                    <p className="mt-1.5 text-muted-foreground leading-relaxed">{x.why.charAt(0).toUpperCase() + x.why.slice(1)}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function HowItWorksSection() {
-  const customers = [
-    { n: "Emma Clarke", c: "BMW 3 Series", d: "Oct 2023" },
-    { n: "Ben Hughes", c: "Ford Kuga", d: "Oct 2025" },
-    { n: "Grace Lloyd", c: "Vauxhall Corsa", d: "Oct 2021" },
-  ];
-  const leads = [
-    { m: 36, n: "Emma Clarke", c: "BMW 3 Series", hi: true },
-    { m: 12, n: "Ben Hughes", c: "Ford Kuga" },
-    { m: 60, n: "Grace Lloyd", c: "Vauxhall Corsa" },
-  ];
-  const Initials = ({ n }: { n: string }) => (
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-      {n.split(" ").map((p) => p[0]).join("")}
-    </span>
-  );
-  const mockCustomers = (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between rounded-lg bg-card px-3 py-2 text-sm border border-border">
-        <span className="font-semibold text-foreground">sales-2021-2024.csv</span>
-        <span className="flex items-center gap-1 text-xs font-semibold text-primary"><Check className="h-3.5 w-3.5" /> 1,200 imported</span>
-      </div>
-      {customers.map((x) => (
-        <div key={x.n} className="flex items-center gap-3 rounded-lg bg-card px-3 py-2.5 border border-border">
-          <Initials n={x.n} />
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-foreground">{x.n}</p>
-            <p className="text-xs text-muted-foreground">{x.c}</p>
-          </div>
-          <span className="text-xs text-muted-foreground">{x.d}</span>
-        </div>
-      ))}
-    </div>
-  );
-  const mockLeads = (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between px-1 text-sm">
-        <span className="font-semibold text-foreground">This month's prospects</span>
-        <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">42</span>
-      </div>
-      {leads.map((x) => (
-        <div key={x.n} className={`flex items-center gap-3 rounded-lg bg-card px-3 py-2.5 border ${x.hi ? "border-primary" : "border-border"}`}>
-          <span className={`w-10 text-center font-display text-2xl leading-none tabular-nums ${x.hi ? "text-primary" : "text-foreground"}`}>{x.m}</span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-foreground">{x.n}</p>
-            <p className="text-xs text-muted-foreground">{x.c} · {x.m} months</p>
-          </div>
-          {x.hi && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">PCP ends</span>}
-        </div>
-      ))}
-    </div>
-  );
-  const mockEmails = (
-    <div className="space-y-2">
-      <div className="rounded-lg bg-card p-3 border border-border">
-        <p className="text-xs text-muted-foreground">To Emma Clarke · Day 0</p>
-        <p className="mt-1 text-sm font-semibold text-foreground">How's the 3 Series treating you?</p>
-        <p className="mt-1 text-xs text-muted-foreground leading-relaxed">Hi Emma, it's been three years since you drove away in your BMW…</p>
-        <div className="mt-3 flex gap-2">
-          <span className="flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground"><Check className="h-3.5 w-3.5" /> Approve</span>
-          <span className="rounded-md border border-border px-2.5 py-1 text-xs font-semibold text-foreground">Edit</span>
-        </div>
-      </div>
-      <div className="flex items-start gap-3 rounded-lg bg-card p-3 border border-primary">
-        <Reply className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-foreground">Emma replied</p>
-          <p className="text-xs text-muted-foreground">"Funny you ask — I've been looking at the 4 Series."</p>
-        </div>
-        <span className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary"><Flame className="h-3 w-3" /> Hot</span>
-      </div>
-    </div>
-  );
-  const steps = [
-    { tag: "Step 1 · Once", t: "Wynback finds your customers in your existing sales data", b: "Everyone who's bought from you is already in your records. A simple export from your DMS or spreadsheet is all it needs: name, email, car and sale date. Setup is done for you.", mock: mockCustomers, alt: "Imported customer list" },
-    { tag: "Step 2 · 1st of every month", t: "Your prospect list builds itself", b: "Wynback finds every customer hitting a milestone and lists them by how long they've owned the car. You get a notification when it's ready.", mock: mockLeads, alt: "Monthly prospects list" },
-    { tag: "Step 3 · 10 minutes", t: "Approve the emails. Take the calls.", b: "Three short emails per customer, written about their exact car and signed by you. Read them, tweak anything, approve. Replies land in your inbox.", mock: mockEmails, alt: "Email approval and a customer reply" },
-  ];
-  return (
-    <section id="how-it-works" className="py-24 lg:py-32 bg-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead
-          eyebrow="How it works"
-          title="Set up once. A fresh list of prospects every month."
-          intro="Wynback does the setup. After that, your part takes under 10 minutes a month."
-        />
-        <div className="grid md:grid-cols-3 gap-8">
-          {steps.map((s) => (
-            <div key={s.tag} className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden">
-              <div className="p-8 pb-6">
-                <span className="text-xs font-semibold uppercase tracking-wide text-primary">{s.tag}</span>
-                <h3 className="mt-3 text-xl font-semibold">{s.t}</h3>
-                <p className="mt-3 text-muted-foreground leading-relaxed">{s.b}</p>
-              </div>
-              <div className="mt-auto p-6 pt-0">
-                <div role="img" aria-label={s.alt} className="rounded-xl border border-border bg-secondary/40 p-4 shadow-sm">
-                  {s.mock}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
-type EmailSet = {
-  subject: string;
-  body: string[];
-  reply: string[];
-  replyTag: "hot_lead" | "interested";
-  replyWhen: string;
-}[];
-const exampleCustomers: { id: string; name: string; car: string; emails: EmailSet }[] = [
-  {
-    id: "emma",
-    name: "Emma Clarke",
-    car: "BMW 3 Series M Sport · owned 3 years",
-    emails: [
-      {
-        subject: "Three years with the 3 Series",
-        body: [
-          "Hi Emma,",
-          "Hard to believe it's three years since you collected your 3 Series M Sport. I hope it's still putting a smile on your face.",
-          "Three years is when a lot of owners start thinking about what's next, so I wanted you to hear from us first.",
-          "No rush at all.",
-        ],
-        reply: [
-          "Thanks for checking in — it's still going strong.",
-          "We've only just started talking about what's next though, so you've timed it well.",
-        ],
-        replyTag: "interested",
-        replyWhen: "3 hours later",
-      },
-      {
-        subject: "What's next after the 3 Series?",
-        body: [
-          "Hi Emma,",
-          "Quick one. When the time comes to change, would you stay with a 3 Series, step up to something bigger, or try a hybrid?",
-          "Tell me what you're after and I'll keep an eye out for the right car.",
-        ],
-        reply: [
-          "Honestly, I've been looking at the 4 Series.",
-          "Do you have anything coming in?",
-        ],
-        replyTag: "hot_lead",
-        replyWhen: "same day",
-      },
-      {
-        subject: "A figure for your 3 Series?",
-        body: [
-          "Hi Emma,",
-          "Last one from me. 3 Series are in demand at the moment, so if you reply with your current mileage I'll come back with a part-exchange figure.",
-          "No obligation.",
-        ],
-        reply: [
-          "Just under 42,000 miles.",
-          "What would you give for it?",
-        ],
-        replyTag: "hot_lead",
-        replyWhen: "20 minutes later",
-      },
-    ],
-  },
-  {
-    id: "ben",
-    name: "Ben Hughes",
-    car: "Ford Kuga Titanium · owned 1 year",
-    emails: [
-      {
-        subject: "A year with the Kuga",
-        body: [
-          "Hi Ben,",
-          "It's a year since you picked up your Kuga Titanium, so I wanted to say thanks again for buying from us. I hope you're enjoying it.",
-          "And if any friends or family are looking for a car, we'd love to help them too.",
-        ],
-        reply: [
-          "Thanks James, we're loving it.",
-          "I'll send you a shout if anyone's looking.",
-        ],
-        replyTag: "interested",
-        replyWhen: "the next morning",
-      },
-      {
-        subject: "Still the right car?",
-        body: [
-          "Hi Ben,",
-          "A lot can change in a year. If the Kuga's still perfect, great. If you need more space, or something cheaper to run for a new commute, I'm always happy to chat.",
-        ],
-        reply: [
-          "Actually, yes — number two arrives in spring, so more space would help.",
-          "What's about?",
-        ],
-        replyTag: "hot_lead",
-        replyWhen: "1 hour later",
-      },
-      {
-        subject: "Here if you need us",
-        body: [
-          "Hi Ben,",
-          "I won't fill up your inbox. If you ever want to know what the Kuga's worth, reply with the mileage and I'll send you a figure.",
-        ],
-        reply: [
-          "Not this month, but keep me posted.",
-          "I'll be looking properly in the new year.",
-        ],
-        replyTag: "interested",
-        replyWhen: "that evening",
-      },
-    ],
-  },
-  {
-    id: "grace",
-    name: "Grace Lloyd",
-    car: "Vauxhall Corsa SRi · owned 5 years",
-    emails: [
-      {
-        subject: "Five years with the Corsa",
-        body: [
-          "Hi Grace,",
-          "Five years ago you drove away in your Corsa SRi. I hope it's served you well.",
-          "Around now a lot of owners start thinking about something newer, with lower running costs and the latest safety kit.",
-          "Worth a look if you've been wondering.",
-        ],
-        reply: [
-          "Can't believe it's five years already.",
-          "It's fine, but I've been thinking something smaller and cheaper to run would suit us now.",
-        ],
-        replyTag: "interested",
-        replyWhen: "2 days later",
-      },
-      {
-        subject: "Something newer for you?",
-        body: [
-          "Hi Grace,",
-          "If you did fancy a change, what matters most this time? Lower running costs, an automatic, a bit more room?",
-          "Let me know and I'll pick out a few that fit.",
-        ],
-        reply: [
-          "Lower running costs and an automatic, definitely.",
-          "Anything around £150 a month?",
-        ],
-        replyTag: "hot_lead",
-        replyWhen: "same day",
-      },
-      {
-        subject: "What's the Corsa worth?",
-        body: [
-          "Hi Grace,",
-          "Last one from me. Reply with the Corsa's mileage and I'll tell you what it's worth against something newer.",
-        ],
-        reply: [
-          "Just over 40,000 miles.",
-          "Is that enough to put towards something newer?",
-        ],
-        replyTag: "hot_lead",
-        replyWhen: "an hour later",
-      },
-    ],
-  },
-];
-const emailTabs = [
-  { day: "Day 0", name: "Check-in", desc: "Warm hello, no selling" },
-  { day: "Day 4", name: "What's next?", desc: "Opens the upgrade conversation" },
-  { day: "Day 10", name: "Easy yes", desc: "One-line reply to get a figure" },
-];
-
-function EmailsSection() {
-  const [cust, setCust] = useState(0);
-  const [tab, setTab] = useState(0);
-  const c = exampleCustomers[cust];
-  const e = c.emails[tab];
-  return (
-    <section id="emails" className="py-24 lg:py-32 bg-background">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead
-          eyebrow="The emails"
-          title="Emails designed to start conversations — and replies from customers ready to change or sell their car."
-          intro={`No templates, no mail merge, no "Dear Valued Customer". Every email is written for one customer: the car they bought, how long they've had it and where they are in ownership. No two customers get the same email.`}
-        />
-        <p className="text-center text-sm text-muted-foreground mb-4">Pick an example customer to see the emails and the replies they bring back</p>
-        <div className="grid sm:grid-cols-3 gap-3">
-          {exampleCustomers.map((x, i) => (
-            <button
-              key={x.id}
-              onClick={() => setCust(i)}
-              className={`rounded-xl border p-4 text-left transition-all ${i === cust ? "border-primary bg-card ring-1 ring-primary/30" : "border-border bg-card/60 hover:border-primary/30"}`}
+        <div>
+          <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(11,26,38,0.06),0_16px_40px_-20px_rgba(11,26,38,0.25)] sm:p-10">
+            <p
+              className="text-[3.5rem] font-semibold leading-none tracking-[-0.035em] sm:text-[4.5rem]"
+              aria-hidden
             >
-              <p className="font-semibold text-foreground">{x.name}</p>
-              <p className="text-xs text-muted-foreground mt-1">{x.car}</p>
-            </button>
-          ))}
-        </div>
-        <div className="mt-6 rounded-2xl border border-border bg-card overflow-hidden">
-          <div className="grid grid-cols-3 border-b border-border">
-            {emailTabs.map((t, i) => (
-              <button
-                key={t.day}
-                onClick={() => setTab(i)}
-                className={`p-3 md:p-4 text-left border-b-2 transition-colors ${i === tab ? "border-primary bg-primary/5" : "border-transparent hover:bg-accent/50"}`}
-              >
-                <p className="text-xs font-semibold text-primary">{t.day} — {t.name}</p>
-                <p className="hidden sm:block text-xs text-muted-foreground mt-0.5">{t.desc}</p>
-              </button>
-            ))}
+              {shown.toLocaleString("en-GB")}
+            </p>
+            <p className="sr-only" aria-live="polite">
+              {total.toLocaleString("en-GB")} people who&apos;ve already bought from you
+            </p>
+            <p className="mt-3 text-lg font-medium">people who&apos;ve already bought from you</p>
+            <p className="mt-5 text-base leading-relaxed text-[var(--wb-ink-2)]">
+              In a 20-minute demo, we&apos;ll show you which of them to contact first.
+            </p>
           </div>
-          <div className="p-6 md:p-8">
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-semibold text-foreground">{e.subject}</p>
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">Example</span>
-            </div>
-            <div className="mt-4 space-y-3 text-muted-foreground leading-relaxed">
-              {e.body.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-            <p className="mt-6 text-foreground">James, Whitfield Motors</p>
-            <div className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-4 md:p-5">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-muted-foreground"><Reply className="inline h-3.5 w-3.5 mr-1" />{c.name.split(" ")[0]} replied · {e.replyWhen}</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                  {e.replyTag === "hot_lead" ? (<><Flame className="h-3 w-3" />Hot lead</>) : "Interested"}
-                </span>
-              </div>
-              <div className="mt-2 space-y-2 text-sm leading-relaxed text-foreground">
-                {e.reply.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
+          <DemoButton location="counter" className="mt-6 w-full sm:w-auto" />
         </div>
-        <p className="mt-6 text-center text-sm text-muted-foreground max-w-3xl mx-auto">
-          These are examples. Your emails are written fresh from each customer&apos;s own record, signed by you, and wait for your approval before anything sends. If a customer replies, the rest of their sequence stops straight away.
-        </p>
       </div>
     </section>
   );
 }
 
-function ComparisonSection() {
-  const rows: { label: string; w: ReactNode; p: ReactNode; d: ReactNode }[] = [
-    { label: "Who you reach", w: "People who've already bought from you", p: "Anyone browsing", d: "Whoever you remember" },
-    { label: "Who you're up against", w: "Nobody. It's your customer.", p: "Every dealer nearby", d: "Nobody" },
-    { label: "Timing", w: "Automatic, at each ownership milestone", p: "When they're already shopping", d: "When you get round to it" },
-    {
-      label: "Monthly cost",
-      w: <>From £99<span className="block text-xs text-muted-foreground">Free setup</span></>,
-      p: <>Listing fees, ad spend or cost per lead<span className="block text-xs text-muted-foreground">Paid again for every buyer</span></>,
-      d: "Hours of staff time",
-    },
-    { label: "Your time", w: "Under 10 minutes a month", p: "Managing listings and leads", d: "Two days a month" },
-  ];
+/** Eases a displayed number toward its target; jumps straight there for reduced motion. */
+function useTweenedNumber(target: number, duration = 450) {
+  const [value, setValue] = useState(target);
+  const fromRef = useRef(target);
+  const valueRef = useRef(target);
+  valueRef.current = value;
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setValue(target);
+      return;
+    }
+    fromRef.current = valueRef.current;
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 4);
+      setValue(Math.round(fromRef.current + (target - fromRef.current) * eased));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+
+  return value;
+}
+
+function SliderRow({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (v: number) => void;
+}) {
   return (
-    <section className="py-24 lg:py-32 bg-secondary/30">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead eyebrow="Compared" title="The warm leads the marketplaces can't sell you." />
-        <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-          <table className="w-full min-w-[640px] text-sm">
+    <div>
+      <div className="mb-4 flex items-baseline justify-between">
+        <span className="text-[15px] font-medium">{label}</span>
+        <span className="text-lg font-semibold">{value}</span>
+      </div>
+      <Slider
+        aria-label={label}
+        value={[value]}
+        min={min}
+        max={max}
+        step={step}
+        onValueChange={(v) => onChange(v[0])}
+        className="py-2 [&_[role=slider]]:h-6 [&_[role=slider]]:w-6 [&_[role=slider]]:border-2 [&_[role=slider]]:border-[var(--wb-green)] [&_[role=slider]]:bg-white"
+      />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Problem                                                             */
+/* ------------------------------------------------------------------ */
+
+function Problem() {
+  return (
+    <section className={space.open}>
+      <div className={container}>
+        <h2 className={`${h2} max-w-[22ch]`}>
+          You pay to find new buyers while your old ones buy from someone else.
+        </h2>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-[var(--wb-line)] bg-[var(--wb-line)] md:grid-cols-[1fr_1.35fr]">
+          <div className="bg-white p-8 sm:p-10">
+            <p className="text-lg leading-relaxed text-[var(--wb-ink-2)]">
+              <span className="font-semibold text-[var(--wb-ink)]">
+                Most of the marketing money goes on strangers:
+              </span>{" "}
+              portal listings, ads, lead fees. Every one of those leads has to be won from scratch.
+            </p>
+          </div>
+          <div className="bg-white p-8 sm:p-10">
+            <p className="text-lg leading-relaxed text-[var(--wb-ink-2)]">
+              <span className="font-semibold text-[var(--wb-ink)]">
+                Meanwhile your sales records are full of people who&apos;ve already done a deal with
+                you and know where you are.
+              </span>{" "}
+              When they&apos;re ready to change their car, they hear nothing from you, because
+              nobody on the team has time to work through the old sales list. So they buy from
+              whoever reaches them first.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* How it works                                                        */
+/* ------------------------------------------------------------------ */
+
+function MiniWindow({
+  title,
+  meta,
+  children,
+}: {
+  title: string;
+  meta?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgba(11,26,38,0.06),0_12px_28px_-14px_rgba(11,26,38,0.25)]">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--wb-line)] px-4 py-2.5">
+        <span className="truncate text-[13px] font-semibold">{title}</span>
+        {meta}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    {
+      title: "We help you get set up",
+      body: "Bring your past sales records and we'll help you set everything up. There's nothing technical for you to do, and your first emails are ready within 24 hours.",
+      visual: (
+        <MiniWindow
+          title="Your past customers"
+          meta={
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--wb-ink-2)]">
+              <Check className="h-3.5 w-3.5" aria-hidden />
+              Ready
+            </span>
+          }
+        >
+          <table className="w-full text-left text-[13px]">
             <thead>
-              <tr className="border-b border-border">
-                <th className="p-4 text-left font-medium text-muted-foreground" />
-                <th className="p-4 text-left font-semibold text-primary bg-primary/5">Wynback</th>
-                <th className="p-4 text-left font-semibold text-foreground">Marketplaces and paid ads</th>
-                <th className="p-4 text-left font-semibold text-foreground">Doing it yourself</th>
+              <tr className="text-[var(--wb-ink-2)]">
+                <th className="px-4 pb-1 pt-2.5 font-medium">Customer</th>
+                <th className="px-4 pb-1 pt-2.5 font-medium">Car bought</th>
               </tr>
             </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.label} className="border-b border-border last:border-0">
-                  <td className="p-4 font-medium text-foreground">{r.label}</td>
-                  <td className="p-4 bg-primary/5 font-medium text-foreground">{r.w}</td>
-                  <td className="p-4 text-muted-foreground">{r.p}</td>
-                  <td className="p-4 text-muted-foreground">{r.d}</td>
+            <tbody className="divide-y divide-[var(--wb-line)]">
+              {[
+                ["Emma Clarke", "BMW 3 Series"],
+                ["Daniel Okafor", "Nissan Qashqai"],
+                ["Sophie Turner", "Ford Kuga"],
+              ].map(([n, c]) => (
+                <tr key={n}>
+                  <td className="px-4 py-2 font-medium">{n}</td>
+                  <td className="px-4 py-2 text-[var(--wb-ink-2)]">{c}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CalculatorSection() {
-  const [cars, setCars] = useState(20);
-  const [profit, setProfit] = useState(2000);
-  const [plan, setPlan] = useState(99);
-  const plans = [
-    { name: "Forecourt", price: 99 },
-    { name: "Showroom", price: 149 },
-    { name: "Supersite", price: 199 },
-  ];
-  const s = useMemo(() => {
-    const contacted = cars * 6;
-    const sales = contacted * 0.005 * 12;
-    const gross = sales * profit;
-    const net = gross - plan * 12;
-    const cover = (plan * 12) / profit;
-    const hours = Math.round((contacted * 3 * 3) / 60);
-    return { contacted, sales, gross, net, cover, hours };
-  }, [cars, profit, plan]);
-  const fmt = (n: number) => (n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString());
-
-  return (
-    <section id="calculator" className="py-24 lg:py-32 bg-background">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary uppercase tracking-wide"><Calculator className="h-4 w-4" />ROI calculator</span>
-          <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight">What could your customer list be worth?</h2>
-          <p className="mt-4 text-lg text-muted-foreground">Move the sliders to match your dealership. The figures update as you go.</p>
-        </div>
-        <div className="rounded-3xl border border-border bg-card p-6 md:p-12 shadow-xl shadow-primary/5">
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <div className="flex justify-between text-sm mb-3"><span className="text-muted-foreground">Cars you sell per month</span><span className="font-semibold">{cars}</span></div>
-              <Slider value={[cars]} onValueChange={(v) => setCars(v[0])} min={1} max={200} step={1} />
-            </div>
-            <div>
-              <div className="flex justify-between text-sm mb-3"><span className="text-muted-foreground">Average profit per sale</span><span className="font-semibold">£{profit.toLocaleString()}</span></div>
-              <Slider value={[profit]} onValueChange={(v) => setProfit(v[0])} min={500} max={5000} step={100} />
+        </MiniWindow>
+      ),
+    },
+    {
+      title: "Check them, or let it run",
+      body: "Each customer gets a short sequence of emails about the car they bought from you, signed with your name. Read and approve them yourself, or switch on autopilot and they go out automatically.",
+      visual: (
+        <MiniWindow
+          title="To Daniel Okafor"
+          meta={<span className="text-xs font-medium text-[var(--wb-ink-2)]">Email 1 of 3</span>}
+        >
+          <div className="px-4 py-3">
+            <p className="text-[13px] font-semibold">Still enjoying the Qashqai?</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-[var(--wb-ink-2)]">
+              Hi Daniel, just checking in to see how the car&apos;s treating you. Give me a shout if
+              you&apos;re thinking about what&apos;s next. James
+            </p>
+            <div className="mt-3 flex justify-end gap-2">
+              <span className="rounded-md border border-[var(--wb-line)] px-2.5 py-1 text-xs font-semibold">
+                Edit
+              </span>
+              <span className="rounded-md bg-[var(--wb-green)] px-2.5 py-1 text-xs font-semibold text-white">
+                Approve
+              </span>
             </div>
           </div>
-          <div className="mt-8">
-            <p className="text-sm text-muted-foreground mb-3">Your Wynback plan</p>
-            <div className="flex flex-wrap gap-3">
-              {plans.map((p) => (
-                <button
-                  key={p.name}
-                  onClick={() => setPlan(p.price)}
-                  className={`px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all ${plan === p.price ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:border-primary/30"}`}
-                >
-                  {p.name} £{p.price}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mt-10 rounded-2xl bg-primary/10 border border-primary/20 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Extra profit a year, after Wynback</p>
-            <p className="mt-1 text-4xl md:text-5xl font-bold text-primary">£{Math.round(s.net).toLocaleString()}</p>
-            <p className="mt-4 text-sm text-muted-foreground">Time you get back</p>
-            <p className="mt-1 text-2xl md:text-3xl font-semibold">{s.hours.toLocaleString()} hours a month</p>
-          </div>
-          <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <StatBox label="Past customers contacted a month" value={s.contacted.toLocaleString()} />
-            <StatBox label="Extra sales a year" value={fmt(s.sales)} />
-            <StatBox label="Profit from those sales" value={`£${Math.round(s.gross).toLocaleString()}`} />
-            <StatBox label="Sales a year to cover the plan" value={s.cover.toFixed(1)} />
-          </div>
-          <p className="mt-6 text-xs text-muted-foreground text-center">
-            Assumes six milestone groups a month (cars sold × 6 people contacted) and 0.5% of them buying again. Time saved is based on three emails per customer and three minutes to personalise and send each one. An illustration, not a guarantee. Your demo uses your real numbers.
-          </p>
-        </div>
-        <div className="mt-10 flex justify-center">
-          <DemoLink location="calculator" className={ctaClass}>Get these numbers for your list <ArrowRight className="h-4 w-4" /></DemoLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StatBox({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl p-4 text-center border border-border bg-background/50">
-      <div className="text-2xl md:text-3xl font-semibold tracking-tight">{value}</div>
-      <div className="mt-1 text-xs text-muted-foreground leading-tight">{label}</div>
-    </div>
-  );
-}
-
-function PricingSection() {
-  const [annual, setAnnual] = useState(false);
-  const tiers = [
-    { name: "Forecourt", monthly: 99, limit: "Up to 125 previous customers a month", stock: "Est. up to 40 cars in stock" },
-    { name: "Showroom", monthly: 149, limit: "Up to 250 previous customers a month", stock: "Est. up to 80 cars in stock" },
-    { name: "Supersite", monthly: 199, limit: "Over 250 previous customers a month", stock: "Est. 80+ cars in stock" },
-  ];
-  const features = [
-    "Free setup. Wynback imports your data and configures everything",
-    "Replies go straight to your own inbox",
-    "Milestones at 12, 18, 24, 36, 48 and 60 months",
-    "AI-written emails about each customer's exact car",
-    "Approve, edit or skip any email before it sends",
-    "Simple dashboard: sent, replies and hot leads",
-    "Unsubscribes handled automatically",
-    "Export your data anytime. No lock-in",
-    "Cancel anytime. No long contract",
-  ];
-  const coverLine = (yearly: number) => {
-    const months = Math.floor(24000 / yearly);
-    return `One £2,000 sale covers ${months} month${months === 1 ? "" : "s"}`;
-  };
-
-  return (
-    <section id="pricing" className="py-24 lg:py-32 bg-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead eyebrow="Pricing" title="One extra sale pays for the year." intro="Simple monthly plans based on how many past customers Wynback contacts for you each month. Setup is free on every plan." />
-        <div className="flex justify-center mb-12 -mt-4">
-          <div className="inline-flex items-center gap-1 rounded-full border border-border bg-card p-1">
-            <button onClick={() => setAnnual(false)} className={`px-5 py-2 rounded-full text-sm font-medium ${!annual ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>Monthly</button>
-            <button onClick={() => setAnnual(true)} className={`px-5 py-2 rounded-full text-sm font-medium inline-flex items-center gap-2 ${annual ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>
-              Annually <span className="text-[10px] font-semibold uppercase">Save 20%</span>
-            </button>
-          </div>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          {tiers.map((t) => {
-            const price = annual ? Math.round(t.monthly * 0.8) : t.monthly;
-            const yearly = annual ? price * 12 : t.monthly * 12;
-            return (
-              <div key={t.name} className="relative flex flex-col rounded-2xl border border-border bg-card p-8">
-                <h3 className="text-xl font-semibold">{t.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{t.limit}</p>
-                <p className="mt-0.5 text-xs font-medium text-foreground/70">{t.stock}</p>
-                <div className="mt-6 flex items-baseline gap-1">
-                  <span className="text-5xl font-semibold tracking-tight">£{price}</span>
-                  <span className="text-muted-foreground">/month</span>
-                </div>
-                <p className="mt-1 text-xs text-muted-foreground h-4">{annual ? `£${(price * 12).toLocaleString()} billed yearly` : "\u00A0"}</p>
-                <DemoLink location={`pricing_${t.name.toLowerCase()}`} variant="default" className="mt-8 w-full h-12">Book a demo</DemoLink>
-                <p className="mt-3 text-center text-xs text-muted-foreground">{coverLine(yearly)}</p>
+        </MiniWindow>
+      ),
+    },
+    {
+      title: "Take the replies",
+      body: "Replies land in your own inbox, ready for you to book an appointment. When a customer replies, Wynback stops their remaining emails, so the conversation is yours.",
+      visual: (
+        <MiniWindow title="Your inbox">
+          <ul className="divide-y divide-[var(--wb-line)] text-[13px]">
+            <li className="px-4 py-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold">Daniel Okafor</span>
+                <span className="rounded-full bg-[var(--wb-amber)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+                  Reply
+                </span>
               </div>
-            );
-          })}
+              <p className="mt-0.5 text-[var(--wb-ink-2)]">
+                &ldquo;Good timing. Can I pop in on Saturday?&rdquo;
+              </p>
+              <p className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--wb-ink-2)]">
+                <Check className="h-3.5 w-3.5" aria-hidden />
+                Remaining emails stopped
+              </p>
+            </li>
+            <li className="flex items-center justify-between gap-2 px-4 py-2.5">
+              <span className="font-semibold">Emma Clarke</span>
+              <span className="rounded-full bg-[var(--wb-amber)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+                Reply
+              </span>
+            </li>
+          </ul>
+        </MiniWindow>
+      ),
+    },
+  ];
+
+  return (
+    <section id="how-it-works" className={`${space.base} scroll-mt-16 bg-[var(--wb-wash)]`}>
+      <div className={container}>
+        <h2 className={`${h2} max-w-[20ch]`}>Set up once. Under ten minutes a month after that.</h2>
+        <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+          {steps.map((s, i) => (
+            <li key={s.title} className="flex flex-col">
+              <div
+                className="flex flex-col justify-center rounded-2xl bg-[#E8EDEA] p-4 sm:p-5 md:h-[236px]"
+                aria-hidden
+              >
+                {s.visual}
+              </div>
+              <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">
+                <span className="text-[var(--wb-ink-2)]">{i + 1}.</span> {s.title}
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-[var(--wb-ink-2)]">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-10 text-xs text-[var(--wb-ink-2)]">
+          Examples. Customers and emails are illustrative.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Outcomes                                                            */
+/* ------------------------------------------------------------------ */
+
+function Outcomes() {
+  return (
+    <section className={space.open}>
+      <div className={`${container} grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className={h2}>What changes for your dealership</h2>
+          <DemoButton location="outcomes" className="mt-8 w-full sm:w-auto" />
         </div>
-        <div className="mt-16 max-w-4xl mx-auto rounded-2xl border border-border bg-card p-8 md:p-10">
-          <h3 className="text-center text-lg font-semibold mb-8">Every plan includes</h3>
-          <div className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
-            {features.map((f) => (
-              <div key={f} className="flex items-start gap-3">
-                <span className="mt-0.5 h-5 w-5 rounded-full bg-primary/10 text-primary grid place-items-center shrink-0"><Check className="h-3 w-3" /></span>
-                <span className="text-sm text-foreground/90">{f}</span>
+        <div>
+          <div className="border-b border-[var(--wb-line)] pb-10">
+            <h3 className="text-2xl font-semibold tracking-[-0.025em] sm:text-[1.75rem]">
+              More sales from customers you already have
+            </h3>
+            <p className="mt-4 text-lg leading-relaxed text-[var(--wb-ink-2)]">
+              A past customer has already picked you once. They know you&apos;re a proper business
+              and they&apos;ve driven one of your cars. Wynback makes sure they hear from you, in
+              your name, at the point they&apos;re most likely to change, before someone else gets
+              to them.
+            </p>
+          </div>
+          <dl className="divide-y divide-[var(--wb-line)]">
+            {[
+              {
+                t: "Your prospecting runs itself",
+                b: "Nobody builds lists, chases the old sales list or writes emails from scratch. Wynback does it every month, and your part is under ten minutes.",
+              },
+              {
+                t: "Every email sounds like you",
+                b: "Each one is signed by you and written about the customer's own car. Check them before they go, or let them send on autopilot.",
+              },
+            ].map((it) => (
+              <div key={it.t} className="flex gap-4 py-7">
+                <Check className="mt-1 h-5 w-5 shrink-0 text-[var(--wb-ink)]" aria-hidden />
+                <div>
+                  <dt className="text-lg font-semibold tracking-[-0.015em]">{it.t}</dt>
+                  <dd className="mt-1.5 text-base leading-relaxed text-[var(--wb-ink-2)]">
+                    {it.b}
+                  </dd>
+                </div>
               </div>
             ))}
-          </div>
+          </dl>
+          <TimeSaved />
         </div>
       </div>
     </section>
   );
 }
 
-function FounderSection() {
+/* Worked example from the founder's figures: 15 cars a month means about 225
+   emails a month (15 emails per monthly car sold), 3 minutes each by hand.
+   Shown here for a 30-car dealer at the same ratio. */
+const TIME_EXAMPLE = { carsPerMonth: 30, emailsPerMonth: 30 * 15, minutesPerEmail: 3 };
+
+function TimeSaved() {
+  const { carsPerMonth, emailsPerMonth, minutesPerEmail } = TIME_EXAMPLE;
+  const manualMinutes = emailsPerMonth * minutesPerEmail;
+  const hours = Math.floor(manualMinutes / 60);
+  const mins = manualMinutes % 60;
+  const manualLabel = mins ? `${hours} hrs ${mins} min` : `${hours} hrs`;
   return (
-    <section className="py-24 lg:py-36 bg-paper border-y border-border/60">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-3">
-          <Eyebrow>Why I built Wynback</Eyebrow>
-          <Quote className="mt-6 h-10 w-10 text-primary/50" />
+    <figure className="mt-4 rounded-2xl border border-[var(--wb-line)] bg-[var(--wb-wash)] p-7 sm:p-8">
+      <h3 className="text-lg font-semibold tracking-[-0.015em]">The time it gives back</h3>
+      <p className="mt-1.5 leading-relaxed text-[var(--wb-ink-2)]">
+        Most dealers know they should keep in touch with past customers. Hardly any manage it
+        every month, because there&apos;s always a car to sell or a customer on the forecourt
+        first.
+      </p>
+      <p className="mt-3 leading-relaxed text-[var(--wb-ink-2)]">
+        A dealer selling {carsPerMonth} cars a month sends about {emailsPerMonth} emails a month
+        through Wynback. Writing and sending those by hand would take{" "}
+        <span className="font-semibold text-[var(--wb-ink)]">over {hours} hours</span> of
+        someone&apos;s month.
+      </p>
+      <div className="mt-6 space-y-4">
+        <div>
+          <div className="flex items-baseline justify-between gap-3 text-sm">
+            <span className="font-medium">By hand</span>
+            <span className="font-semibold">{manualLabel}</span>
+          </div>
+          <div className="mt-1.5 h-2.5 rounded-full bg-[var(--wb-ink-2)]" aria-hidden />
+          <p className="mt-1 text-xs text-[var(--wb-ink-2)]">
+            {emailsPerMonth} emails &times; {minutesPerEmail} minutes
+          </p>
         </div>
-        <div className="lg:col-span-9">
-          <blockquote className="font-display text-2xl md:text-3xl lg:text-[2.6rem] leading-[1.25] text-foreground">
-            &ldquo;I spent 14 years in the motor trade, from sales exec to running my own dealership. The easiest deals were always the customers who came back. But following them all up never happened, because there was always something more urgent. <span className="italic text-primary">Wynback does the follow-up I never had time for.</span>&rdquo;
-          </blockquote>
-          <p className="mt-8 text-sm font-medium tracking-wide text-muted-foreground">— Kit, founder of Wynback</p>
+        <div>
+          <div className="flex items-baseline justify-between gap-3 text-sm">
+            <span className="font-medium">With Wynback</span>
+            <span className="font-semibold">Under 10 min</span>
+          </div>
+          <div className="mt-1.5 h-2.5 rounded-full bg-[var(--wb-line)]" aria-hidden>
+            <div
+              className="h-full rounded-full bg-[var(--wb-ink)]"
+              style={{ width: `${Math.max((10 / manualMinutes) * 100, 2)}%` }}
+            />
+          </div>
+          <p className="mt-1 text-xs text-[var(--wb-ink-2)]">Checking the emails, if you choose to</p>
+        </div>
+      </div>
+      <figcaption className="mt-5 text-xs text-[var(--wb-ink-2)]">
+        Example based on {minutesPerEmail} minutes to write and send each email by hand.
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Proof: checkable facts about how Wynback works, in place of        */
+/* customer stories. Swap in a real dealer testimonial and result     */
+/* (with permission) once one exists. Never invent them.              */
+/* ------------------------------------------------------------------ */
+
+const proofPoints = [
+  {
+    title: "You choose how hands-on to be",
+    body: "Read and approve every email before it goes, editing anything you'd say differently. Or switch on autopilot and let it run.",
+  },
+  {
+    title: "Opt-outs handled for you",
+    body: "Anyone who asks not to hear from you again is removed for good, so nobody gets an email they didn't want.",
+  },
+  {
+    title: "Your platform, your customers",
+    body: "Wynback runs in your own account. Every month its AI writes to your past customers in your name, turning your sales history into new leads.",
+  },
+  {
+    title: "Cancel anytime",
+    body: "Plans are monthly with no notice period. If it isn't bringing customers back, stop.",
+  },
+];
+
+function Proof() {
+  return (
+    <section className={`${space.base} bg-[var(--wb-wash)]`} aria-labelledby="proof-heading">
+      <div className={container}>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <div>
+            <h2 id="proof-heading" className={`${h2} max-w-[16ch]`}>
+              Your customers, your call.
+            </h2>
+            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-[var(--wb-ink-2)]">
+              Wynback does the work, but your customers stay yours. You&apos;ll see each of these
+              working in the demo.
+            </p>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-2xl border border-[var(--wb-line)] bg-[var(--wb-line)] sm:grid-cols-2">
+            {proofPoints.map((p) => (
+              <li key={p.title} className="bg-white p-7 sm:p-8">
+                <h3 className="text-lg font-semibold tracking-[-0.01em]">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-[var(--wb-ink-2)]">{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
   );
 }
 
-function FAQSection() {
-  const faqs = [
-    { q: "How quickly can we get started?", a: "Wynback works from the sales data you already have, and setup is done for you: importing your records, choosing milestones and adding your email signature. You'll review your first month's list and emails with us before anything goes out." },
-    { q: "What data do I need?", a: "A spreadsheet of past sales with the customer's name, email, the car they bought and the sale date. Extras like the reg, trim and price help the emails get more specific, but they're optional. No DMS integration needed." },
-    { q: "Will the emails sound like a robot wrote them?", a: "No. They're short, plain and written in British English in your name, the way a good salesperson would write to a customer they remember. You can edit any email, or ask for it to be rewritten, before it sends." },
-    { q: "Do I get to see the emails before they go out?", a: "Yes. Every email waits for your approval: edit it, ask for a rewrite or skip that customer before anything sends. The AI never invents prices, discounts or finance figures, either — the details come from your own records." },
-    { q: "What about GDPR and unsubscribes?", a: "Every email includes a one-click unsubscribe, and anyone who opts out is never emailed again. Customers who sold the car, or were contacted in the last six months, are skipped automatically. We'll go through how your data is used on the demo." },
-    { q: "What happens when someone replies?", a: "The reply comes straight to your inbox and their remaining emails stop immediately. Wynback reads the reply and flags it: hot lead, interested, no longer owns the car, or unsubscribe. So you know who to call first." },
-    { q: "What results can I expect?", a: "It depends on how many cars you've sold and how far back your records go. You're contacting people who already chose you once, at the point they're likely to change car. Use the calculator above for a rough idea, and we'll run your real numbers on the demo." },
-    { q: "Is there a contract?", a: "No. Plans are monthly and you can cancel anytime. Annual billing saves 20% if you'd rather pay upfront. Your data is yours and you can export it whenever you like." },
+/* ------------------------------------------------------------------ */
+/* Pricing                                                             */
+/* ------------------------------------------------------------------ */
+
+function Pricing() {
+  const plans = [
+    { name: "Forecourt", price: 99, stock: "Up to 30 cars in stock" },
+    { name: "Showroom", price: 149, stock: "31 to 70 cars in stock" },
+    { name: "Supersite", price: 199, stock: "Over 70 cars in stock" },
+  ];
+  const included = [
+    "We help you set everything up, free",
+    "A sequence of emails for each customer, signed by you",
+    "Approve every email, or run on autopilot",
+    "Replies to your own inbox",
+    "Cancel anytime",
   ];
   return (
-    <section id="faq" className="py-24 lg:py-32 bg-secondary/30">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead eyebrow="Questions" title="Everything dealers ask us." />
-        <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card divide-y divide-border">
+    <section id="pricing" className={`${space.base} scroll-mt-16`}>
+      <div className={container}>
+        <h2 className={h2}>Pricing</h2>
+        <p className={`${lead} mt-4`}>
+          One monthly price, set by how many cars you have in stock. Setup is free and you can cancel
+          anytime.
+        </p>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {plans.map((p) => (
+            <div
+              key={p.name}
+              className="flex flex-col rounded-2xl border border-[var(--wb-line)] bg-white p-7 sm:p-8"
+            >
+              <h3 className="text-lg font-semibold">{p.name}</h3>
+              <p className="mt-4 flex items-baseline gap-1.5">
+                <span className="text-5xl font-semibold tracking-[-0.035em]">£{p.price}</span>
+                <span className="text-base text-[var(--wb-ink-2)]">a month</span>
+              </p>
+              <p className="mt-5 border-t border-[var(--wb-line)] pt-5 text-base font-medium">
+                {p.stock}
+              </p>
+              <div className="mt-auto pt-8">
+                <DemoButton
+                  location={`pricing_${p.name.toLowerCase()}`}
+                  tone="outline"
+                  className="w-full"
+                >
+                  Book a demo
+                </DemoButton>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 rounded-2xl bg-[var(--wb-wash)] p-7 sm:p-8">
+          <h3 className="text-[15px] font-semibold">Every plan includes</h3>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {included.map((i) => (
+              <li key={i} className="flex items-start gap-2.5 text-base text-[var(--wb-ink-2)]">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--wb-ink)]" aria-hidden />
+                {i}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* FAQ                                                                 */
+/* ------------------------------------------------------------------ */
+
+function Faq() {
+  const faqs: { q: string; a: ReactNode }[] = [
+    {
+      q: "How long does setup take, and what do I have to do?",
+      a: (
+        <>
+          <p>
+            It&apos;s easy. We help you set everything up, using the sales records you already keep,
+            and your first emails are ready within 24 hours of your first call.
+          </p>
+          <p className="mt-3">
+            After that, Wynback&apos;s AI writes to your past customers every month. Your part is
+            under ten minutes a month: checking emails if you want to, and answering replies. On
+            autopilot, it&apos;s just the replies.
+          </p>
+        </>
+      ),
+    },
+    {
+      q: "What about GDPR? What happens to my customer data?",
+      a: (
+        <>
+          <p>
+            You&apos;re contacting your own customers, in your own name, about a car they bought
+            from you. Anyone who asks not to hear from you again is removed for good.
+          </p>
+          <p className="mt-3">
+            We provide a data processing agreement, and we&apos;re happy to take you through how
+            your data is handled on the demo call.
+          </p>
+        </>
+      ),
+    },
+    {
+      q: "What does it cost?",
+      a: (
+        <>
+          <p>
+            £99, £149 or £199 a month, depending on how many cars you have in stock. Setup is
+            free, and you can cancel anytime with no notice period.
+          </p>
+        </>
+      ),
+    },
+    {
+      q: "We already have a CRM. Why would we need this?",
+      a: (
+        <p>
+          Keep your CRM. Wynback works from your past sales records, so there&apos;s nothing
+          to connect. Each month it picks out who to contact, writes the emails to get them talking, and
+          sends replies to your inbox. That&apos;s the work a CRM usually leaves to your sales team.
+        </p>
+      ),
+    },
+  ];
+  return (
+    <section id="faq" className={`${space.base} scroll-mt-16 bg-[var(--wb-wash)]`}>
+      <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
+        <div>
+          <h2 className={h2}>Questions dealers ask</h2>
+          <p className={`${lead} mt-4`}>
+            Something else on your mind?{" "}
+            <Link
+              to="/contact"
+              className="font-medium text-[var(--wb-green)] underline underline-offset-4 hover:text-[var(--wb-green-hover)]"
+            >
+              Get in touch
+            </Link>
+            .
+          </p>
+        </div>
+        <Accordion type="single" collapsible className="border-t border-[var(--wb-line)]">
           {faqs.map((f, i) => (
-            <AccordionItem key={f.q} value={`item-${i}`} className="border-0 px-6">
-              <AccordionTrigger className="text-left text-base font-medium hover:no-underline py-5">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed pb-5">{f.a}</AccordionContent>
+            <AccordionItem
+              key={f.q}
+              value={`faq-${i}`}
+              className="border-b border-[var(--wb-line)]"
+            >
+              <AccordionTrigger className="gap-4 py-6 text-left text-lg font-semibold tracking-[-0.01em] text-[var(--wb-ink)] hover:no-underline">
+                {f.q}
+              </AccordionTrigger>
+              <AccordionContent className="pb-6 text-base leading-relaxed text-[var(--wb-ink-2)]">
+                {f.a}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
@@ -1018,19 +1040,26 @@ function FAQSection() {
   );
 }
 
-function FinalCTASection() {
+/* ------------------------------------------------------------------ */
+/* Final CTA, footer, sticky bar                                       */
+/* ------------------------------------------------------------------ */
+
+function FinalCta() {
   return (
-    <section className="bg-ink text-ink-foreground py-24 lg:py-36">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-end">
-        <div className="lg:col-span-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-ink-muted">One last thing</p>
-          <h2 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02]">Someone&apos;s going to sell your customer their next car. <span className="italic text-ink-muted">Make sure it&apos;s you.</span></h2>
+    <section className="bg-[var(--wb-ink)] text-white">
+      <div
+        className={`${container} flex flex-col items-start gap-8 py-24 sm:py-32 lg:flex-row lg:items-center lg:justify-between`}
+      >
+        <div>
+          <h2 className="max-w-[22ch] text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-balance sm:text-[2.75rem]">
+            Find out how many sales are sitting in your database.
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-[#C3CDD3]">
+            Book a 20-minute call and we&apos;ll show you how Wynback would work with your sales
+            records.
+          </p>
         </div>
-        <div className="lg:col-span-4 lg:pb-2">
-          <p className="text-lg text-ink-muted">Book a 20-minute demo. We&apos;ll show you how many of your past customers hit a milestone this month.</p>
-          <DemoLink location="final_cta" className="mt-7 h-14 px-8 text-base rounded-full">Book a demo <ArrowRight className="h-4 w-4" /></DemoLink>
-          <p className="mt-4 text-sm text-ink-muted">Free setup · No contract · Your data stays yours</p>
-        </div>
+        <DemoButton location="final" tone="light" className="w-full shrink-0 sm:w-auto" />
       </div>
     </section>
   );
@@ -1038,22 +1067,48 @@ function FinalCTASection() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border py-10 pb-24 md:pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <Link to="/" className="flex items-center">
-          <img src={logo.url} alt="Wynback" className="h-7 w-auto object-contain" />
-        </Link>
-        <nav className="flex gap-4 text-sm text-muted-foreground">
-          <a href="#how-it-works" className="hover:text-foreground">How it works</a>
-          <a href="#pricing" className="hover:text-foreground">Pricing</a>
-          <a href="#faq" className="hover:text-foreground">FAQ</a>
-          <Link to="/contact" className="hover:text-foreground">Contact</Link>
+    <footer className="border-t border-[var(--wb-line)] pb-28 pt-10 md:pb-10">
+      <div
+        className={`${container} flex flex-col gap-6 md:flex-row md:items-center md:justify-between`}
+      >
+        <Wordmark />
+        <nav
+          className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-[var(--wb-ink-2)]"
+          aria-label="Footer"
+        >
+          <a href="#how-it-works" className="hover:text-[var(--wb-ink)]">
+            How it works
+          </a>
+          <a href="#pricing" className="hover:text-[var(--wb-ink)]">
+            Pricing
+          </a>
+          <a href="#faq" className="hover:text-[var(--wb-ink)]">
+            FAQ
+          </a>
+          <Link to="/contact" className="hover:text-[var(--wb-ink)]">
+            Contact
+          </Link>
         </nav>
-        <div className="text-center md:text-right text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Wynback. Built for UK independent car dealers.</p>
-          <p className="text-xs mt-1">Example emails and customers are illustrative.</p>
-        </div>
+        <p className="text-sm text-[var(--wb-ink-2)]">
+          © {new Date().getFullYear()} Wynback. Example customers and emails are illustrative.
+        </p>
       </div>
     </footer>
+  );
+}
+
+function StickyCta({ visible }: { visible: boolean }) {
+  return (
+    <div
+      className={`fixed inset-x-0 bottom-0 z-50 border-t border-[var(--wb-line)] bg-white/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-300 ease-out md:hidden ${
+        visible ? "translate-y-0" : "translate-y-full"
+      }`}
+      aria-hidden={!visible}
+      inert={!visible}
+    >
+      <DemoButton location="sticky_mobile" className="w-full">
+        See the sales in your database
+      </DemoButton>
+    </div>
   );
 }

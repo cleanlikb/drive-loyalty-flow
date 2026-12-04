@@ -1,0 +1,220 @@
+# Wynback landing page: copy draft
+
+**Diagnosis: A.** There's no existing draft to keep. The brief sets a firm angle (more sales from customers the dealer already has, book a demo), so the facts and positioning come from it. Nothing here is invented: every gap is marked `[NEED: …]`.
+
+**Writer:** Wynback's founder, talking to the owner of an independent used-car dealer. They know the dealer's week well and have one opinion that drives the page: a dealer's own past customers are worth more than the strangers they pay to reach, and they go unworked only because nobody has time.
+
+**Voice:** British English, plain and direct, the way you'd talk to a dealer principal across a desk. Short sentences, no hype, no software words ("platform", "solution", "AI-powered").
+
+---
+
+## 1. Hero
+
+**Eyebrow (above the headline)**
+Automated prospecting for UK used-car dealers
+
+**Headline (locked, your choice)**
+You've sold to them before. Sell to them again.
+
+**Subhead**
+Every month, Wynback finds the past customers most likely to change their car, and its AI writes them emails in your name, designed to get a reply. Check them first or put it on autopilot.
+
+**Primary CTA (button)**
+See how many sales are in your database
+
+**Under the button**
+20-minute call. Free setup. Cancel anytime.
+
+**Product visual caption**
+Example. Customers, dealer and emails are illustrative.
+
+---
+
+## 2. Database counter (interactive, sits just under the hero)
+
+**Heading**
+How many past customers are sitting in your database?
+
+**Intro**
+Move the sliders. Everyone in this number has already bought a car from you.
+
+**Slider labels**
+- Cars you sell a month
+- Years of sales records
+
+**Result label**
+people who've already bought from you
+
+**Result line**
+In a 20-minute demo, we'll show you which of them to contact first.
+
+**CTA**
+See how many sales are in your database
+
+*The number is cars × 12 × years: plain arithmetic with no conversion rate. Add a "likely sales" figure only once a live dealer's numbers back it up. `[NEED: proof]`*
+
+---
+
+## 3. The problem
+
+**Heading**
+You pay to find new buyers while your old ones buy from someone else.
+
+**Body**
+Most of the marketing money goes on strangers: portal listings, ads, lead fees. Every one of those leads has to be won from scratch.
+
+Meanwhile your sales records are full of people who've already done a deal with you and know where you are. When they're ready to change their car, they hear nothing from you, because nobody on the team has time to work through the old sales list. So they buy from whoever reaches them first.
+
+---
+
+## 4. How it works
+
+**Heading**
+Set up once. Under ten minutes a month after that.
+
+**Step 1: We help you get set up**
+Bring your past sales records and we'll help you set everything up. There's nothing technical for you to do, and your first emails are ready within 24 hours.
+
+**Step 2: Check them, or let it run**
+Each customer gets a short sequence of emails about the car they bought from you, signed with your name. Read and approve them yourself, or switch on autopilot and they go out automatically.
+
+**Step 3: Take the replies**
+Replies land in your own inbox, ready for you to book an appointment. When a customer replies, Wynback stops their remaining emails, so the conversation is yours.
+
+---
+
+## 5. What you get
+
+**Heading**
+What changes for your dealership
+
+**More sales from customers you already have** *(this one gets the most space on purpose)*
+A past customer has already picked you once. They know you're a proper business and they've driven one of your cars. Wynback makes sure they hear from you, in your name, at the point they're most likely to change, before someone else gets to them. `[NEED: proof: sales a live dealer has made from past customers through Wynback]`
+
+**Your prospecting runs itself**
+Nobody builds lists, chases the old sales list or writes emails from scratch. Wynback does it every month, and your part is under ten minutes.
+
+**Every email sounds like you**
+Each one is signed by you and written about the customer's own car. Check them before they go, or let them send on autopilot.
+
+**The time it gives back** *(worked example, shown as a two-bar comparison)*
+Most dealers know they should keep in touch with past customers. Hardly any manage it every month, because there's always a car to sell or a customer on the forecourt first.
+
+A dealer selling 30 cars a month sends about 450 emails a month through Wynback. Writing and sending those by hand would take over 22 hours of someone's month.
+- By hand: 22 hrs 30 min (450 emails × 3 minutes)
+- With Wynback: under 10 min (checking the emails, if you choose to)
+*Caption: Example based on 3 minutes to write and send each email by hand.*
+*Source: founder's figures (15 cars → 225 emails/month, so 30 cars → 450 at the same ratio; 3 min per email by hand).*
+
+---
+
+## 6. Control (in place of proof until case studies exist)
+
+**Heading**
+Your customers, your call.
+
+Wynback does the work, but your customers stay yours. You'll see each of these working in the demo.
+
+- **You choose how hands-on to be.** Read and approve every email before it goes, editing anything you'd say differently. Or switch on autopilot and let it run.
+- **Opt-outs handled for you.** Anyone who asks not to hear from you again is removed for good, so nobody gets an email they didn't want.
+- **Your platform, your customers.** Wynback runs in your own account. Every month its AI writes to your past customers in your name, turning your sales history into new leads.
+- **Cancel anytime.** Plans are monthly with no notice period. If it isn't bringing customers back, stop.
+
+*Once a live dealer agrees, add a testimonial and a real result here (with permission). Never invent them.*
+
+---
+
+## 7. Pricing
+
+**Heading**
+Pricing
+
+**Intro**
+One monthly price, set by how many cars you have in stock. Setup is free and you can cancel anytime.
+
+| Plan | Price | Who it's for |
+|---|---|---|
+| Forecourt | £99 a month | Up to 30 cars in stock |
+| Showroom | £149 a month | 31 to 70 cars in stock |
+| Supersite | £199 a month | Over 70 cars in stock |
+
+
+**Every plan includes**
+- We help you set everything up, free
+- A sequence of emails for each customer, signed by you
+- Approve every email, or run on autopilot
+- Replies to your own inbox
+- Cancel anytime
+
+**Plan CTA**
+Book a demo
+
+---
+
+## 8. FAQ
+
+**How long does setup take, and what do I have to do?**
+It's easy. We help you set everything up, using the sales records you already keep, and your first emails are ready within 24 hours of your first call. After that, Wynback's AI writes to your past customers every month. Your part is under ten minutes a month: checking emails if you want to, and answering replies. On autopilot, it's just the replies.
+
+**What about GDPR? What happens to my customer data?**
+You're contacting your own customers, in your own name, about a car they bought from you. Anyone who asks not to hear from you again is removed for good.
+
+We provide a data processing agreement, and we're happy to take you through how your data is handled on the demo call.
+
+*Not yet on the page: lawful basis, where data is stored, how a dealer deletes their data. Add once confirmed.*
+
+**What does it cost?**
+£99, £149 or £199 a month, depending on how many cars you have in stock. Setup is free, and you can cancel anytime with no notice period.
+
+**We already have a CRM. Why would we need this?**
+Keep your CRM. Wynback works from your past sales records, so there's nothing to connect. Each month it picks out who to contact, writes the emails to get them talking, and sends replies to your inbox. That's the work a CRM usually leaves to your sales team.
+
+---
+
+## 9. Final CTA
+
+**Heading**
+Find out how many sales are sitting in your database.
+
+**Body**
+Book a 20-minute call and we'll show you how Wynback would work with your sales records.
+
+**CTA**
+See how many sales are in your database
+
+**Mobile sticky bar CTA (shorter)**
+See the sales in your database
+
+---
+
+## Alternatives
+
+**Primary CTA**
+- A: **See how many sales are in your database** (recommended). It follows your brief, names what they get, and feels like a look rather than a commitment.
+- B: **Count the sales in my database.** First person reads as their own action, but "count" undersells the demo.
+- C: **Book a 20-minute look at your database.** States the time cost honestly, but it's longer and loses the "sales" hook.
+
+**Subhead**
+- A: the version above (recommended). It walks through the whole mechanism: who, what, approval, replies.
+- B: **Wynback gets your past customers back in touch with you, through personal emails in your name that you approve first.** Shorter, but less concrete.
+
+**Problem heading**
+- A: **You pay to find new buyers while your old ones buy from someone else.** (recommended)
+- B: **Your next customer has already bought from you once.** Punchier, but too close to the hero headline.
+
+---
+
+## Claims I left out
+
+| Claim on the old page | Why it's out | What would unlock it |
+|---|---|---|
+| "Saves up to 19 hours of manual chasing a month" | No confirmed source | A time study or a dealer's before-and-after log |
+| "One extra deal covers an entire year of Wynback" | Depends on margin and plan; unconfirmed | Your average gross profit per sale, plus agreement to show the maths |
+| "Most likely to change car at 12 to 60 months" | Your brief rules out age-band messaging | n/a |
+
+---
+
+## Meta
+
+- **Page title:** Wynback | Sell again to customers who've bought from you
+- **Meta description:** Wynback automates your dealership's prospecting. Each month it finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment.
