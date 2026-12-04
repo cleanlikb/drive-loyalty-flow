@@ -98,10 +98,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-TPCE2DBF86');`,
+// Only the live site reports: local copies and previews stay out of the numbers.
+if (location.hostname === 'wynback.co.uk' || location.hostname.endsWith('.wynback.co.uk')) gtag('config', 'G-TPCE2DBF86');`,
       },
       {
-        children: `(function(c,l,a,r,i,t,y){
+        children: `if (location.hostname === 'wynback.co.uk' || location.hostname.endsWith('.wynback.co.uk')) (function(c,l,a,r,i,t,y){
   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
   t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
   y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);

@@ -239,3 +239,40 @@ See the sales in your database
 
 - **Page title:** Wynback | Sell again to customers who've bought from you
 - **Meta description:** Wynback automates your dealership's prospecting. Each month it finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment.
+
+---
+
+## 7b. Payback calculator (after pricing)
+
+**Heading**
+What would it take to pay for itself?
+
+**Intro**
+Put in your numbers. We assume Wynback converts 1% of your past customers into a sale in a year.
+
+**Inputs:** your plan (Forecourt £99 / Showroom £149 / Supersite £199), cars you sell a month, years of sales records, your average profit per car (£500 to £5,000).
+
+**Result:** Extra profit a year, after Wynback = (cars a month × 12 × years) × 1% × profit per car − plan price × 12. Shown with the lines that make it up: "1% of N past customers = X sales", profit from those sales, Wynback for a year.
+
+**Payback line:** One extra sale covers about N months of Wynback (profit per car ÷ monthly price).
+
+**Footnote:** An estimate, not a guarantee. Based on Wynback converting 1% of your past customers in a year; your results will depend on your customers and your follow-up.
+
+*Source: founder's working assumption (1% a year). Replace with a measured rate once live dealers have a year of results.*
+
+---
+
+## Book a demo page (/demo)
+
+Every demo button now opens this page instead of Google Calendar.
+
+**Heading:** See how many sales are in your database.
+**Intro:** Pick a time for a 20-minute call. We'll show you how Wynback would work with your sales records.
+
+**On the call**
+- **See Wynback working.** Who it picks each month, the emails it writes in your name, and how replies reach your inbox.
+- **Your sales records, your numbers.** How it would work with the customers you already have, and which of them it would contact first.
+- **Your price, straight away.** Plans are set by how many cars you have in stock. Free setup, cancel anytime, no notice period.
+
+**Calendar:** the Google Calendar booking page, embedded. Fallback link: "Calendar not loading? Open it in a new tab."
+**Footer:** Questions first? Get in touch.

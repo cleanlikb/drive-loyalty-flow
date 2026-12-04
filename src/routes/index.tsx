@@ -20,8 +20,14 @@ import {
   X,
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import {
+  Wordmark,
+  wbContainer,
+  wbFontLinks,
+  wbPageClass,
+  wbTokens,
+} from "@/components/wynback/brand";
 
-const DEMO_URL = "https://calendar.app.google/tjezLnaDgZ53Dhc78";
 const CTA_LABEL = "See how many sales are in your database";
 
 const PAGE_TITLE = "Wynback | Sell again to customers who've bought from you";
@@ -39,38 +45,11 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap",
-      },
-    ],
+    links: wbFontLinks,
   }),
 });
 
-/* ------------------------------------------------------------------ */
-/* Tokens (scoped to the landing page; the app keeps its own theme)    */
-/* ------------------------------------------------------------------ */
-
-const tokens = {
-  "--wb-ink": "#0B1A26",
-  "--wb-ink-2": "#41505D",
-  "--wb-line": "#E2E7E5",
-  "--wb-wash": "#F4F7F5",
-  "--wb-green": "#0E6B4F",
-  "--wb-green-hover": "#0A5A42",
-  "--wb-green-tint": "#E6F2EC",
-  "--wb-amber": "#F4B740",
-  "--wb-amber-tint": "#FDF3DC",
-  // Re-point shared UI primitives (slider, focus rings) at the landing palette.
-  "--primary": "#0E6B4F",
-  "--ring": "#0E6B4F",
-  fontFamily: '"Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-} as CSSProperties;
-
-const container = "mx-auto w-full max-w-[1160px] px-5 sm:px-8";
+const container = wbContainer;
 // Section rhythm: the counter band runs tight; statement sections get more air.
 const space = {
   tight: "py-16 sm:py-20",
@@ -105,10 +84,8 @@ function DemoButton({
       "bg-white text-[var(--wb-ink)] border border-[var(--wb-line)] hover:border-[var(--wb-ink)] focus-visible:outline-[var(--wb-green)]",
   };
   return (
-    <a
-      href={DEMO_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      to="/demo"
       onClick={() => trackEvent("book_demo_clicked", { location })}
       className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-5 py-3 text-center text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${tones[tone]} ${className}`}
     >
@@ -117,33 +94,7 @@ function DemoButton({
         className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
         aria-hidden
       />
-    </a>
-  );
-}
-
-/** The Wynback logo: the gauge mark (from public/brand/wynback-mark.svg) plus the name set live in Hanken Grotesk, as in wynback-logo.svg. */
-function Wordmark() {
-  return (
-    <span className="inline-flex items-center gap-2 text-[20px] font-semibold tracking-[-0.03em] text-[var(--wb-ink)]">
-      <svg
-        viewBox="0 0 100 100"
-        className="h-9 w-9"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <path d="M18.82 77 A36 36 0 1 1 81.18 77" stroke="#0E6B4F" strokeWidth="8" />
-        <circle cx="25" cy="59" r="3.5" fill="#0E6B4F" />
-        <circle cx="32.32" cy="41.32" r="3.5" fill="#0E6B4F" />
-        <circle cx="50" cy="34" r="3.5" fill="#0E6B4F" />
-        <circle cx="75" cy="59" r="3.5" fill="#0E6B4F" />
-        <circle cx="67.68" cy="41.32" r="6" fill="#F4B740" />
-        <path d="M50 59 L61.31 47.69" stroke="#0B1A26" strokeWidth="6" />
-        <circle cx="50" cy="59" r="7" fill="#0B1A26" />
-      </svg>
-      Wynback
-    </span>
+    </Link>
   );
 }
 
@@ -184,8 +135,8 @@ function Landing() {
 
   return (
     <div
-      style={tokens}
-      className="min-h-screen bg-white text-[var(--wb-ink)] antialiased selection:bg-[#D5DDE3] selection:text-[var(--wb-ink)] [font-variant-numeric:tabular-nums] [&_:is(h1,h2,h3)]:font-['Hanken_Grotesk',ui-sans-serif,system-ui,sans-serif]"
+      style={wbTokens}
+      className={wbPageClass}
     >
       <Header />
       <main>
@@ -197,6 +148,7 @@ function Landing() {
         <TimeBand />
         <Proof />
         <Pricing />
+        <Payback />
         <Faq />
         <FinalCta />
       </main>
@@ -511,6 +463,7 @@ function SliderRow({
   max,
   step,
   onChange,
+  format = (v: number) => String(v),
 }: {
   label: string;
   value: number;
@@ -518,12 +471,13 @@ function SliderRow({
   max: number;
   step: number;
   onChange: (v: number) => void;
+  format?: (v: number) => string;
 }) {
   return (
     <div>
       <div className="mb-4 flex items-baseline justify-between">
         <span className="text-[15px] font-medium">{label}</span>
-        <span className="text-lg font-semibold">{value}</span>
+        <span className="text-lg font-semibold">{format(value)}</span>
       </div>
       <Slider
         aria-label={label}
@@ -1192,6 +1146,154 @@ function Pricing() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Payback calculator: database × founder's 1% rule × dealer profit   */
+/* ------------------------------------------------------------------ */
+
+/** Founder's working assumption: Wynback converts 1% of a dealer's past customers into a sale in a year. */
+const REBUY_RATE = 0.01;
+const REBUY_LABEL = "1%";
+
+const PAYBACK_PLANS = [
+  { name: "Forecourt", price: 99 },
+  { name: "Showroom", price: 149 },
+  { name: "Supersite", price: 199 },
+];
+
+function Payback() {
+  const [planIndex, setPlanIndex] = useState(1);
+  const [carsPerMonth, setCarsPerMonth] = useState(30);
+  const [years, setYears] = useState(5);
+  const [profit, setProfit] = useState(1500);
+  const plan = PAYBACK_PLANS[planIndex];
+  const database = carsPerMonth * 12 * years;
+  const extraSales = Math.round(database * REBUY_RATE);
+  const yearlyCost = plan.price * 12;
+  const gross = extraSales * profit;
+  const net = gross - yearlyCost;
+  const shownNet = useTweenedNumber(net);
+  const monthsCovered = Math.floor(profit / plan.price);
+  const money = (n: number) => `${n < 0 ? "−" : ""}£${Math.abs(n).toLocaleString("en-GB")}`;
+
+  return (
+    <section
+      id="payback"
+      className={`${space.base} scroll-mt-16 border-y border-[var(--wb-line)] bg-[var(--wb-wash)]`}
+    >
+      <div className={`${container} grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20`}>
+        <div>
+          <h2 className={h2}>What would it take to pay for itself?</h2>
+          <p className={`${lead} mt-4`}>
+            Put in your numbers. We assume Wynback converts {REBUY_LABEL} of your past customers
+            into a sale in a year.
+          </p>
+
+          <fieldset className="mt-10">
+            <legend className="text-[15px] font-medium">Your plan</legend>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {PAYBACK_PLANS.map((p, i) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  aria-pressed={i === planIndex}
+                  onClick={() => setPlanIndex(i)}
+                  className={`rounded-[10px] border px-3 py-2.5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wb-green)] ${
+                    i === planIndex
+                      ? "border-[var(--wb-ink)] bg-white"
+                      : "border-[var(--wb-line)] bg-transparent hover:border-[var(--wb-ink-2)]"
+                  }`}
+                >
+                  <span className="block text-sm font-semibold">{p.name}</span>
+                  <span className="block text-[13px] text-[var(--wb-ink-2)]">£{p.price} a month</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="mt-8 space-y-8">
+            <SliderRow
+              label="Cars you sell a month"
+              value={carsPerMonth}
+              min={5}
+              max={200}
+              step={5}
+              onChange={setCarsPerMonth}
+            />
+            <SliderRow
+              label="Years of sales records"
+              value={years}
+              min={1}
+              max={10}
+              step={1}
+              onChange={setYears}
+            />
+            <SliderRow
+              label="Your average profit per car"
+              value={profit}
+              min={500}
+              max={5000}
+              step={100}
+              onChange={setProfit}
+              format={(v) => `£${v.toLocaleString("en-GB")}`}
+            />
+          </div>
+        </div>
+
+        <div>
+          <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(11,26,38,0.06),0_16px_40px_-20px_rgba(11,26,38,0.25)] sm:p-10">
+            <p className="text-lg font-medium">Extra profit a year, after Wynback</p>
+            <p
+              className="mt-3 text-[3.5rem] font-semibold leading-none tracking-[-0.035em] sm:text-[4.5rem]"
+              aria-hidden
+            >
+              {money(shownNet)}
+            </p>
+            <p className="sr-only" aria-live="polite">
+              {money(net)} extra profit a year, after Wynback
+            </p>
+            <dl className="mt-8 divide-y divide-[var(--wb-line)] border-t border-[var(--wb-line)] text-base">
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="text-[var(--wb-ink-2)]">
+                  {REBUY_LABEL} of {database.toLocaleString("en-GB")} past customers
+                </dt>
+                <dd className="font-semibold">
+                  {extraSales.toLocaleString("en-GB")} {extraSales === 1 ? "sale" : "sales"}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="text-[var(--wb-ink-2)]">Profit from those sales</dt>
+                <dd className="font-semibold">{money(gross)}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="text-[var(--wb-ink-2)]">Wynback ({plan.name}) for a year</dt>
+                <dd className="font-semibold">{money(-yearlyCost)}</dd>
+              </div>
+            </dl>
+            <p className="mt-6 text-base leading-relaxed text-[var(--wb-ink-2)]">
+              {monthsCovered >= 1 ? (
+                <>
+                  <span className="font-semibold text-[var(--wb-ink)]">
+                    One extra sale covers about {monthsCovered}{" "}
+                    {monthsCovered === 1 ? "month" : "months"} of Wynback.
+                  </span>{" "}
+                  At your profit per car, that&apos;s what one past customer coming back is worth.
+                </>
+              ) : (
+                "At this profit per car, one extra sale covers less than a month."
+              )}
+            </p>
+          </div>
+          <DemoButton location="payback" className="mt-6 w-full sm:w-auto" />
+          <p className="mt-4 text-xs text-[var(--wb-ink-2)]">
+            An estimate, not a guarantee. Based on Wynback converting {REBUY_LABEL} of your past
+            customers in a year; your results will depend on your customers and your follow-up.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -1252,7 +1354,7 @@ function Faq() {
     },
   ];
   return (
-    <section id="faq" className={`${space.base} scroll-mt-16 bg-[var(--wb-wash)]`}>
+    <section id="faq" className={`${space.base} scroll-mt-16`}>
       <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
         <div>
           <h2 className={h2}>Questions dealers ask</h2>
