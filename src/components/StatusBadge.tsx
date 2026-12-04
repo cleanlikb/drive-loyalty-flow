@@ -4,7 +4,7 @@ const tones: Record<string, string> = {
   active: "bg-success/15 text-success",
   scheduled: "bg-chart-1/15 text-chart-1",
   drafting: "bg-muted text-muted-foreground",
-  completed: "bg-primary/10 text-primary",
+  completed: "bg-[var(--wb-ink)]/10 text-[var(--wb-ink)]",
   stopped: "bg-destructive/15 text-destructive",
   paused_rematch: "bg-warning/25 text-warning-foreground",
   sent: "bg-success/15 text-success",

@@ -140,7 +140,7 @@ function EmailBlock({
     <div className="rounded-lg border bg-background p-4">
       <div className="flex items-center justify-between mb-2 gap-3 flex-wrap">
         <div className="flex items-center gap-3">
-          <div className="h-7 w-7 rounded-full bg-primary/10 text-primary grid place-items-center text-xs font-semibold">
+          <div className="h-7 w-7 rounded-full bg-[var(--wb-ink)] text-white grid place-items-center text-xs font-semibold">
             {e.step}
           </div>
           <div className="text-xs text-muted-foreground">
@@ -369,7 +369,7 @@ function SequenceRow({
               Draft — review and edit the emails below, then click Start sequence to schedule sending.
             </div>
           ) : canStop ? (
-            <div className="rounded-md bg-primary/5 border border-primary/20 px-3 py-2 text-xs text-primary flex items-center gap-2">
+            <div className="rounded-md bg-[var(--wb-wash)] border border-border px-3 py-2 text-xs text-[var(--wb-ink)] flex items-center gap-2">
               <Send className="h-3.5 w-3.5" />
               Sequence is live — emails will send on their scheduled dates.
             </div>

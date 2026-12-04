@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import logo from "@/assets/wynback-logo.png.asset.json";
+import { Wordmark } from "@/components/wynback/brand";
 
 
 const nav = [
@@ -44,13 +44,13 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
             to={item.to}
             onClick={onNavigate}
             className={cn(
-              "flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors",
+              "relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] transition-colors",
               active
-                ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-                : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+                ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-[var(--wb-ink)]"
+                : "font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
             )}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-[18px] w-[18px]" aria-hidden />
             {item.label}
           </Link>
         );
@@ -86,11 +86,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="hidden md:flex md:w-60 md:flex-col border-r bg-sidebar">
-        <div className="px-6 py-5 border-b">
-          <Link to="/dashboard" className="flex items-center">
-            <img src={logo.url} alt="Wynback" className="h-9 w-auto object-contain" />
+    <div className="flex min-h-screen bg-[var(--wb-wash)] text-foreground">
+      <aside className="hidden md:flex md:w-64 md:flex-col border-r bg-sidebar md:sticky md:top-0 md:h-screen">
+        <div className="flex h-16 items-center px-5 border-b">
+          <Link to="/dashboard" className="flex items-center" aria-label="Wynback dashboard">
+            <Wordmark />
           </Link>
         </div>
         <NavList pathname={location.pathname} />
@@ -101,7 +101,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 border-b bg-card flex items-center justify-between gap-2 px-4 md:px-6">
+        <header className="h-16 border-b bg-white flex items-center justify-between gap-2 px-4 md:px-6">
           <div className="flex items-center gap-2 md:hidden">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
@@ -114,9 +114,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               </SheetTrigger>
               <SheetContent side="left" className="w-64 p-0 bg-sidebar flex flex-col">
                 <SheetTitle className="sr-only">Navigation</SheetTitle>
-                <div className="px-6 py-5 border-b">
-                  <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="flex items-center">
-                    <img src={logo.url} alt="Wynback" className="h-9 w-auto object-contain" />
+                <div className="flex h-16 items-center px-5 border-b">
+                  <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="flex items-center" aria-label="Wynback dashboard">
+                    <Wordmark />
                   </Link>
                 </div>
                 <NavList pathname={location.pathname} onNavigate={() => setMobileOpen(false)} />
@@ -126,16 +126,16 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </div>
               </SheetContent>
             </Sheet>
-            <Link to="/dashboard" className="flex items-center">
-              <img src={logo.url} alt="Wynback" className="h-7 w-auto object-contain" />
+            <Link to="/dashboard" className="flex items-center" aria-label="Wynback dashboard">
+              <Wordmark />
             </Link>
           </div>
           <div className="flex items-center gap-2 ml-auto">
             <DropdownMenu>
-              <DropdownMenuTrigger className="relative p-2 rounded-md hover:bg-accent transition-colors">
+              <DropdownMenuTrigger className="relative p-2 rounded-md hover:bg-accent transition-colors" aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}>
                 <Bell className="h-5 w-5 text-muted-foreground" />
                 {unread > 0 && (
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-destructive" />
+                  <span className="absolute top-1.5 right-1.5 h-2.5 w-2.5 rounded-full bg-[var(--wb-amber)] ring-2 ring-white" />
                 )}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-80">
@@ -147,7 +147,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {notifs.slice(0, 8).map((n) => (
                   <DropdownMenuItem key={n.id} onClick={() => markRead({ data: { id: n.id } }).then(() => qc.invalidateQueries({ queryKey: ["notifications"] }))} className="flex-col items-start gap-1 py-3">
                     <div className="flex items-center gap-2 w-full">
-                      {!n.read_at && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
+                      {!n.read_at && <span className="h-1.5 w-1.5 rounded-full bg-[var(--wb-amber)]" />}
                       <span className="font-medium text-sm">{n.title}</span>
                     </div>
                     {n.body && <span className="text-xs text-muted-foreground">{n.body}</span>}
@@ -159,6 +159,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={handleSignOut}
               className="p-2 rounded-md hover:bg-accent text-muted-foreground transition-colors"
               title="Sign out"
+              aria-label="Sign out"
             >
               <LogOut className="h-5 w-5" />
             </button>

@@ -146,13 +146,13 @@ function Settings() {
           {form.milestone_months.map((m) => (
             <span
               key={m}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 text-primary border border-primary/30 pl-3 pr-1.5 py-1 text-sm"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--wb-wash)] text-[var(--wb-ink)] border border-border pl-3 pr-1.5 py-1 text-sm"
             >
               {m} mo
               <button
                 type="button"
                 onClick={() => removeMilestone(m)}
-                className="rounded-full hover:bg-primary/20 p-0.5"
+                className="rounded-full hover:bg-muted p-0.5"
                 aria-label={`Remove ${m} months`}
               >
                 <X className="h-3.5 w-3.5" />
@@ -360,7 +360,7 @@ function SenderEmailCard({ dealer }: { dealer: any }) {
       </div>
 
       {isVerified && (
-        <div className="flex items-start gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300">
+        <div className="flex items-start gap-2 rounded-md border border-[#BFDCCD] bg-[var(--wb-green-tint)] p-3 text-sm text-[var(--wb-green-hover)]">
           <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" />
           <div className="flex-1">
             <div className="font-medium">Verified</div>
