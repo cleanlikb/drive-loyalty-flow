@@ -10,7 +10,8 @@ import {
 } from "@/components/ui/accordion";
 import {
   ArrowRight,
-  Ban,
+  CalendarCheck,
+  CarFront,
   Check,
   LayoutList,
   Megaphone,
@@ -303,7 +304,7 @@ function Hero() {
   );
 }
 
-/* The 47-second explainer. Source: ../wynback-video (Remotion). Loads nothing until played. */
+/* The 48-second explainer. Source: ../wynback-video (Remotion). Loads nothing until played. */
 function ExplainerVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -343,7 +344,7 @@ function ExplainerVideo() {
               <button
                 type="button"
                 onClick={play}
-                aria-label="Play the Wynback video, 47 seconds, no sound"
+                aria-label="Play the Wynback video, 48 seconds"
                 className="group absolute inset-0 flex items-end justify-start p-2.5 transition-colors hover:bg-[rgba(11,26,38,0.04)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--wb-ink)] sm:p-6"
               >
                 {/* Bottom-left, clear of the frame's own text. */}
@@ -352,14 +353,11 @@ function ExplainerVideo() {
                     <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden />
                   </span>
                   Watch the video
-                  <span className="font-normal text-white/70">0:47</span>
+                  <span className="font-normal text-white/70">0:48</span>
                 </span>
               </button>
             )}
           </div>
-          <p className="mt-4 text-center text-[15px] text-[var(--wb-ink-2)]">
-            47 seconds. No sound needed.
-          </p>
         </div>
       </div>
     </section>
@@ -446,10 +444,6 @@ function HeroMock() {
           </p>
         </div>
       </div>
-
-      <figcaption className="mt-14 text-xs text-[var(--wb-ink-2)] sm:text-right">
-        Example. Customers, dealer and emails are illustrative.
-      </figcaption>
 
       <style>{`
         @media (prefers-reduced-motion: no-preference) {
@@ -673,7 +667,6 @@ function Problem() {
             </p>
           </div>
         </div>
-        <p className="mt-6 text-xs text-[var(--wb-ink-2)]">Example customers are illustrative.</p>
       </div>
     </section>
   );
@@ -821,9 +814,6 @@ function HowItWorks() {
           ))}
         </ol>
         <EmailSequence />
-        <p className="mt-10 text-xs text-[var(--wb-ink-2)]">
-          Examples. Customers and emails are illustrative.
-        </p>
       </div>
     </section>
   );
@@ -869,7 +859,7 @@ function EmailSequence() {
   }, []);
 
   const steps: {
-    kind: "sent" | "reply" | "stopped";
+    kind: "sent" | "reply" | "booked" | "sold";
     label: string;
     title: string;
     note?: string;
@@ -883,9 +873,14 @@ function EmailSequence() {
       note: "Lands in your inbox",
     },
     {
-      kind: "stopped",
-      label: "Email 3 · Not sent",
-      title: "Stopped, because Daniel replied",
+      kind: "booked",
+      label: "Appointment booked",
+      title: "Saturday, 10:30. Test drive.",
+    },
+    {
+      kind: "sold",
+      label: "Car sold",
+      title: "Daniel buys his next car from you",
     },
   ];
 
@@ -895,11 +890,11 @@ function EmailSequence() {
         One customer&apos;s month
       </h3>
       <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-[var(--wb-ink-2)]">
-        Daniel gets a short sequence of emails. He replies after the second, so the third never
-        sends and the conversation is yours.
+        Daniel gets a short sequence of emails. He replies after the second, books a test drive, and
+        buys his next car from you.
       </p>
 
-      <ol className="relative mt-10 grid gap-5 md:grid-cols-4 md:gap-5">
+      <ol className="relative mt-10 grid gap-5 md:grid-cols-5 md:gap-4">
         {/* The thread that joins the steps: across on desktop, down on mobile. */}
         <span
           className="absolute left-[17px] top-2 bottom-2 w-0.5 bg-[#CBD3D7] md:left-2 md:right-2 md:top-[17px] md:bottom-auto md:h-0.5 md:w-auto"
@@ -912,30 +907,30 @@ function EmailSequence() {
           <li
             key={s.label}
             className="wb-step relative flex gap-4 md:flex-col md:gap-4"
-            style={{ "--d": `${[150, 600, 1150, 1650][i]}ms` } as CSSProperties}
+            style={{ "--d": `${[150, 550, 1000, 1450, 1900][i]}ms` } as CSSProperties}
           >
             <span
               className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                s.kind === "sent"
-                  ? "bg-[var(--wb-ink)] text-white"
-                  : s.kind === "reply"
-                    ? "bg-[var(--wb-amber)] text-[var(--wb-ink)]"
-                    : "border-2 border-dashed border-[#A9B4BC] bg-[#E8EDEA] text-[var(--wb-ink-2)]"
+                s.kind === "reply"
+                  ? "bg-[var(--wb-amber)] text-[var(--wb-ink)]"
+                  : "bg-[var(--wb-ink)] text-white"
               }`}
               aria-hidden
             >
-              {s.kind === "sent" ? (
-                <Check className="h-4 w-4" />
-              ) : s.kind === "reply" ? (
+              {s.kind === "reply" ? (
                 <Reply className="h-4 w-4" />
+              ) : s.kind === "booked" ? (
+                <CalendarCheck className="h-4 w-4" />
+              ) : s.kind === "sold" ? (
+                <CarFront className="h-4 w-4" />
               ) : (
-                <Ban className="h-4 w-4" />
+                <Check className="h-4 w-4" />
               )}
             </span>
             <div
               className={`min-w-0 flex-1 rounded-xl p-4 ${
-                s.kind === "stopped"
-                  ? "border-2 border-dashed border-[#A9B4BC]"
+                s.kind === "sold"
+                  ? "bg-[var(--wb-ink)] text-white shadow-[0_2px_4px_rgba(11,26,38,0.12),0_18px_36px_-12px_rgba(11,26,38,0.45)]"
                   : s.kind === "reply"
                     ? "bg-white shadow-[0_2px_4px_rgba(11,26,38,0.06),0_18px_36px_-12px_rgba(11,26,38,0.28)]"
                     : "bg-white shadow-[0_1px_2px_rgba(11,26,38,0.06),0_12px_28px_-14px_rgba(11,26,38,0.25)]"
@@ -943,18 +938,16 @@ function EmailSequence() {
             >
               <p
                 className={`text-xs font-semibold ${
-                  s.kind === "reply" ? "text-[#8A5C00]" : "text-[var(--wb-ink-2)]"
+                  s.kind === "reply"
+                    ? "text-[#8A5C00]"
+                    : s.kind === "sold"
+                      ? "text-[#C3CDD3]"
+                      : "text-[var(--wb-ink-2)]"
                 }`}
               >
                 {s.label}
               </p>
-              <p
-                className={`mt-1 text-[15px] leading-snug ${
-                  s.kind === "stopped" ? "text-[var(--wb-ink-2)]" : "font-semibold"
-                }`}
-              >
-                {s.title}
-              </p>
+              <p className="mt-1 text-[15px] font-semibold leading-snug">{s.title}</p>
               {s.note && (
                 <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[var(--wb-ink-2)]">
                   <Check className="h-3.5 w-3.5" aria-hidden />
@@ -970,7 +963,7 @@ function EmailSequence() {
         [data-seq="armed"] .wb-step { opacity: 0.001; transform: translateY(14px); filter: blur(4px); }
         [data-seq="armed"] .wb-thread { transform: scale(0); }
         [data-seq="play"] .wb-step { animation: wb-step-in 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--d) both; }
-        [data-seq="play"] .wb-thread { animation: wb-thread-in 1900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
+        [data-seq="play"] .wb-thread { animation: wb-thread-in 2300ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
         .wb-thread { transform-origin: top left; }
         @media (max-width: 767px) { [data-seq] .wb-thread { --wb-thread-from: scaleY(0); } }
         @media (min-width: 768px) { [data-seq] .wb-thread { --wb-thread-from: scaleX(0); } }
@@ -1586,9 +1579,7 @@ function Footer() {
             Cookie settings
           </button>
         </nav>
-        <p className="text-sm text-[var(--wb-ink-2)]">
-          © {new Date().getFullYear()} Wynback. Example customers and emails are illustrative.
-        </p>
+        <p className="text-sm text-[var(--wb-ink-2)]">© {new Date().getFullYear()} Wynback.</p>
       </div>
     </footer>
   );

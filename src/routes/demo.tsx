@@ -118,7 +118,7 @@ function DemoPage() {
                 got in?&rdquo;
               </p>
               <figcaption className="mt-3 text-xs text-[var(--wb-ink-2)]">
-                The kind of reply Wynback is built to get. Example is illustrative.
+                The kind of reply Wynback is built to get.
               </figcaption>
             </figure>
           </div>
