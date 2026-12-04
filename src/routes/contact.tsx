@@ -1,223 +1,258 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Mail, MessageSquare, Clock, ArrowLeft, CheckCircle2 } from "lucide-react";
-import logo from "@/assets/wynback-logo.png.asset.json";
+import { useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, Check, Clock, Mail } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+import {
+  Wordmark,
+  wbContainer,
+  wbFontLinks,
+  wbPageClass,
+  wbTokens,
+} from "@/components/wynback/brand";
+
+const CONTACT_EMAIL = "kit@wynback.co.uk";
+const TITLE = "Contact Wynback | Talk to the team";
+const DESCRIPTION =
+  "Get in touch with the Wynback team about pricing, setup or how Wynback works for your dealership. We reply within one working day.";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Contact Wynback — Talk to the team" },
-      {
-        name: "description",
-        content:
-          "Get in touch with the Wynback team. Questions about pricing, onboarding or how Wynback works for your dealership — we usually reply within one working day.",
-      },
-      { property: "og:title", content: "Contact Wynback" },
-      {
-        property: "og:description",
-        content:
-          "Talk to the Wynback team about pricing, onboarding or how it works for UK independent dealerships.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
     ],
+    links: wbFontLinks,
   }),
 });
 
+const inputClass =
+  "block w-full rounded-[10px] border border-[var(--wb-line)] bg-white px-3.5 py-3 text-base text-[var(--wb-ink)] placeholder:text-[#7B8893] transition-colors duration-200 hover:border-[#A9B4BC] focus:border-[var(--wb-green)] focus:outline-none focus:ring-2 focus:ring-[var(--wb-green)]/20";
+
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    dealership: "",
-    message: "",
-  });
+  const [form, setForm] = useState({ name: "", email: "", dealership: "", message: "" });
 
-  const mailto = () => {
+  // The form hands off to the visitor's email app, pre-filled; nothing is stored here.
+  const send = () => {
     const subject = encodeURIComponent(`Wynback enquiry from ${form.name || "a dealer"}`);
     const body = encodeURIComponent(
       `Name: ${form.name}\nDealership: ${form.dealership}\nEmail: ${form.email}\n\n${form.message}`,
     );
-    window.location.href = `mailto:kit@wynback.co.uk?subject=${subject}&body=${body}`;
+    trackEvent("contact_form_sent");
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
   return (
-    <div className="min-h-screen bg-white text-foreground font-sans">
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center">
-            <img src={logo.url} alt="Wynback" className="h-8 w-auto object-contain" />
+    <div style={wbTokens} className={wbPageClass}>
+      <header className="border-b border-[var(--wb-line)] bg-white">
+        <div className={`${wbContainer} flex h-16 items-center justify-between`}>
+          <Link to="/" aria-label="Wynback home">
+            <Wordmark />
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[var(--wb-ink-2)] transition-colors hover:text-[var(--wb-ink)]"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to home
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Back to home
           </Link>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="text-sm font-semibold text-primary uppercase tracking-wide">Contact</span>
-          <h1 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight">
-            Talk to the team
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Questions about pricing, setup, or whether Wynback suits your dealership? Send us a
-            message. We reply within one working day.
-          </p>
-        </div>
+      <main className="bg-[var(--wb-wash)]">
+        <div
+          className={`${wbContainer} grid gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:pb-28 lg:pt-20`}
+        >
+          <div>
+            <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance sm:text-[3.6rem]">
+              Talk to the team.
+            </h1>
+            <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-[var(--wb-ink-2)]">
+              Questions about pricing, setup, or whether Wynback suits your dealership? Send us a
+              message and we&apos;ll come back to you.
+            </p>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-[1fr_1.2fr]">
-          <div className="space-y-6">
-            <InfoCard
-              icon={<Mail className="h-5 w-5" />}
-              title="Email"
-              body="kit@wynback.co.uk"
-              href="mailto:kit@wynback.co.uk"
-            />
-            <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <MessageSquare className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="font-semibold">Prefer to talk?</div>
-                <div className="text-sm text-muted-foreground mt-0.5">
-                  Book a 20-minute demo and we&apos;ll walk through it with your own numbers.
+            <dl className="mt-10 divide-y divide-[var(--wb-line)] border-y border-[var(--wb-line)]">
+              <div className="flex gap-4 py-5">
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[var(--wb-ink-2)]" aria-hidden />
+                <div>
+                  <dt className="font-semibold">Email</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="font-medium text-[var(--wb-green)] underline underline-offset-4 hover:text-[var(--wb-green-hover)]"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </dd>
                 </div>
-                <Button asChild size="sm" className="mt-3">
-                  <a href="https://calendar.app.google/tjezLnaDgZ53Dhc78" target="_blank" rel="noopener noreferrer">
-                    Book a demo
-                  </a>
-                </Button>
               </div>
+              <div className="flex gap-4 py-5">
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[var(--wb-ink-2)]" aria-hidden />
+                <div>
+                  <dt className="font-semibold">When we reply</dt>
+                  <dd className="mt-0.5 text-[var(--wb-ink-2)]">
+                    Monday to Friday, within one working day.
+                  </dd>
+                </div>
+              </div>
+            </dl>
+
+            <div className="mt-10">
+              <h2 className="text-xl font-semibold tracking-[-0.02em]">Rather see it working?</h2>
+              <p className="mt-1.5 max-w-[44ch] text-base leading-relaxed text-[var(--wb-ink-2)]">
+                Book a 20-minute call and we&apos;ll show you how Wynback would work with your
+                sales records.
+              </p>
+              <Link
+                to="/demo"
+                onClick={() => trackEvent("book_demo_clicked", { location: "contact" })}
+                className="group mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-[var(--wb-green)] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(11,26,38,0.12),0_4px_12px_-2px_rgba(14,107,79,0.35)] transition-colors duration-200 hover:bg-[var(--wb-green-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wb-green)]"
+              >
+                Book a demo
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
             </div>
-            <InfoCard
-              icon={<Clock className="h-5 w-5" />}
-              title="Response time"
-              body="Monday to Friday, within one working day."
-            />
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
-            {submitted ? (
-              <div className="text-center py-10">
-                <CheckCircle2 className="h-12 w-12 text-primary mx-auto" />
-                <h2 className="mt-4 text-xl font-semibold">Thanks — your email client is open</h2>
-                <p className="mt-2 text-muted-foreground">
-                  If nothing happened, email us directly at{" "}
-                  <a href="mailto:kit@wynback.co.uk" className="text-primary underline">
-                    kit@wynback.co.uk
-                  </a>
-                  .
-                </p>
-              </div>
-            ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  mailto();
-                }}
-                className="space-y-4"
-              >
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Your name" id="name">
-                    <Input
-                      id="name"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    />
-                  </Field>
-                  <Field label="Dealership" id="dealership">
-                    <Input
-                      id="dealership"
-                      value={form.dealership}
-                      onChange={(e) => setForm({ ...form, dealership: e.target.value })}
-                    />
-                  </Field>
+          <div>
+            <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(11,26,38,0.06),0_24px_48px_-16px_rgba(11,26,38,0.22)] sm:p-10">
+              {submitted ? (
+                <div className="py-8" role="status">
+                  <span
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--wb-ink)] text-white"
+                    aria-hidden
+                  >
+                    <Check className="h-5 w-5" />
+                  </span>
+                  <h2 className="mt-5 text-2xl font-semibold tracking-[-0.025em]">
+                    Your email app should now be open.
+                  </h2>
+                  <p className="mt-2 text-base leading-relaxed text-[var(--wb-ink-2)]">
+                    Your message is ready to send from there. If nothing opened, email us at{" "}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="font-medium text-[var(--wb-green)] underline underline-offset-4 hover:text-[var(--wb-green-hover)]"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                    .
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="mt-6 text-[15px] font-medium text-[var(--wb-ink-2)] underline underline-offset-4 hover:text-[var(--wb-ink)]"
+                  >
+                    Back to the form
+                  </button>
                 </div>
-                <Field label="Email" id="email">
-                  <Input
-                    id="email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  />
-                </Field>
-                <Field label="How can we help?" id="message">
-                  <Textarea
-                    id="message"
-                    required
-                    rows={5}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  />
-                </Field>
-                <Button type="submit" size="lg" className="w-full">
-                  Send message
-                </Button>
-                <p className="text-xs text-muted-foreground text-center">
-                  This opens your email app with the message pre-filled.
-                </p>
-              </form>
-            )}
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    send();
+                  }}
+                  className="space-y-5"
+                >
+                  <h2 className="text-2xl font-semibold tracking-[-0.025em]">Send us a message</h2>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field label="Your name" id="name">
+                      <input
+                        id="name"
+                        required
+                        autoComplete="name"
+                        className={inputClass}
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      />
+                    </Field>
+                    <Field label="Dealership" id="dealership" optional>
+                      <input
+                        id="dealership"
+                        autoComplete="organization"
+                        className={inputClass}
+                        value={form.dealership}
+                        onChange={(e) => setForm({ ...form, dealership: e.target.value })}
+                      />
+                    </Field>
+                  </div>
+                  <Field label="Email" id="email">
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      className={inputClass}
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="How can we help?" id="message">
+                    <textarea
+                      id="message"
+                      required
+                      rows={6}
+                      className={`${inputClass} resize-y`}
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    />
+                  </Field>
+                  <button
+                    type="submit"
+                    className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--wb-green)] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(11,26,38,0.12),0_4px_12px_-2px_rgba(14,107,79,0.35)] transition-colors duration-200 hover:bg-[var(--wb-green-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wb-green)]"
+                  >
+                    Send message
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
+                  </button>
+                  <p className="text-center text-sm text-[var(--wb-ink-2)]">
+                    This opens your email app with the message filled in.
+                  </p>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </main>
-    </div>
-  );
-}
 
-function InfoCard({
-  icon,
-  title,
-  body,
-  href,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-  href?: string;
-}) {
-  const inner = (
-    <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary/40 transition-colors">
-      <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-        {icon}
-      </div>
-      <div>
-        <div className="font-semibold">{title}</div>
-        <div className="text-sm text-muted-foreground mt-0.5">{body}</div>
-      </div>
+      <footer className="border-t border-[var(--wb-line)] py-8">
+        <div
+          className={`${wbContainer} flex flex-col gap-4 text-sm text-[var(--wb-ink-2)] sm:flex-row sm:items-center sm:justify-between`}
+        >
+          <Wordmark />
+          <p>© {new Date().getFullYear()} Wynback</p>
+        </div>
+      </footer>
     </div>
-  );
-  return href ? (
-    <a href={href} className="block">
-      {inner}
-    </a>
-  ) : (
-    inner
   );
 }
 
 function Field({
   label,
   id,
+  optional = false,
   children,
 }: {
   label: string;
   id: string;
-  children: React.ReactNode;
+  optional?: boolean;
+  children: ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id}>{label}</Label>
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-[15px] font-medium">
+        {label}
+        {optional && <span className="font-normal text-[var(--wb-ink-2)]"> (optional)</span>}
+      </label>
       {children}
     </div>
   );
