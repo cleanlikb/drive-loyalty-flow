@@ -231,9 +231,6 @@ function Header() {
           <Link to="/contact" className={linkClass}>
             Contact
           </Link>
-          <Link to="/auth" search={{ next: undefined }} className={linkClass}>
-            Log in
-          </Link>
           <DemoButton location="header" className="min-h-10 py-2 text-sm">
             Book a demo
           </DemoButton>
@@ -254,7 +251,6 @@ function Header() {
             {[
               ...navLinks,
               { href: "/contact", label: "Contact" },
-              { href: "/auth", label: "Log in" },
             ].map((l) => (
               <a
                 key={l.href}
