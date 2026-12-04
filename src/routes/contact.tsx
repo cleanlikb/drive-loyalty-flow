@@ -105,8 +105,8 @@ function ContactPage() {
             <div className="mt-10">
               <h2 className="text-xl font-semibold tracking-[-0.02em]">Rather see it working?</h2>
               <p className="mt-1.5 max-w-[44ch] text-base leading-relaxed text-[var(--wb-ink-2)]">
-                Book a 20-minute call and we&apos;ll show you how Wynback would work with your
-                sales records.
+                Book a 20-minute call and we&apos;ll show you how Wynback would work with your sales
+                records.
               </p>
               <Link
                 to="/demo"
@@ -229,7 +229,12 @@ function ContactPage() {
           className={`${wbContainer} flex flex-col gap-4 text-sm text-[var(--wb-ink-2)] sm:flex-row sm:items-center sm:justify-between`}
         >
           <Wordmark />
-          <p>© {new Date().getFullYear()} Wynback</p>
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to="/privacy" className="hover:text-[var(--wb-ink)]">
+              Privacy
+            </Link>
+            <span>© {new Date().getFullYear()} Wynback</span>
+          </p>
         </div>
       </footer>
     </div>

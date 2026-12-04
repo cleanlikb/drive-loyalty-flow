@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieBanner } from "@/components/wynback/CookieBanner";
 
 function NotFoundComponent() {
   return (
@@ -89,24 +90,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
     ],
     scripts: [
-
       {
-        async: true,
-        src: "https://www.googletagmanager.com/gtag/js?id=G-TPCE2DBF86",
-      },
-      {
+        // Analytics load only after cookie consent (src/lib/consent.ts), and only on the live site.
         children: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-// Only the live site reports: local copies and previews stay out of the numbers.
-if (location.hostname === 'wynback.co.uk' || location.hostname.endsWith('.wynback.co.uk')) gtag('config', 'G-TPCE2DBF86');`,
-      },
-      {
-        children: `if (location.hostname === 'wynback.co.uk' || location.hostname.endsWith('.wynback.co.uk')) (function(c,l,a,r,i,t,y){
-  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "xh6l2de07l");`,
+window.wbLoadAnalytics = function () {
+  var h = location.hostname;
+  if (window.__wbAnalytics || !(h === 'wynback.co.uk' || h.endsWith('.wynback.co.uk'))) return;
+  window.__wbAnalytics = true;
+  var g = document.createElement('script');
+  g.async = true;
+  g.src = 'https://www.googletagmanager.com/gtag/js?id=G-TPCE2DBF86';
+  document.head.appendChild(g);
+  gtag('js', new Date());
+  gtag('config', 'G-TPCE2DBF86');
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xh6l2de07l");
+};
+try { if (localStorage.getItem('wb-consent-v1') === 'granted') window.wbLoadAnalytics(); } catch (e) {}`,
       },
     ],
   }),
@@ -143,6 +147,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <Toaster richColors position="top-right" />
+      <CookieBanner />
     </QueryClientProvider>
   );
 }

@@ -113,7 +113,8 @@ function AuthPage() {
             )}
           </button>
           <p className="mt-8 text-center text-xs text-muted-foreground">
-            By continuing you agree to keep customer data lawful under UK GDPR.
+            By continuing you agree to keep customer data lawful under UK GDPR. See our{" "}
+            <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">privacy policy</Link>.
           </p>
         </div>
       </main>

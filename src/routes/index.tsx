@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { openCookieSettings } from "@/lib/consent";
 import {
   Wordmark,
   wbContainer,
@@ -1503,6 +1504,12 @@ function Footer() {
           <Link to="/contact" className="hover:text-[var(--wb-ink)]">
             Contact
           </Link>
+          <Link to="/privacy" className="hover:text-[var(--wb-ink)]">
+            Privacy
+          </Link>
+          <button type="button" onClick={openCookieSettings} className="hover:text-[var(--wb-ink)]">
+            Cookie settings
+          </button>
         </nav>
         <p className="text-sm text-[var(--wb-ink-2)]">
           © {new Date().getFullYear()} Wynback. Example customers and emails are illustrative.

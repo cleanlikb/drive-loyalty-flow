@@ -1,4 +1,6 @@
 // Lightweight GA4 helpers. Safe to call before gtag loads (queues via dataLayer).
+import { hasAnalyticsConsent } from "./consent";
+
 const GA_MEASUREMENT_ID = "G-TPCE2DBF86";
 
 declare global {
@@ -29,9 +31,10 @@ export function trackEvent(name: string, params?: Record<string, unknown>, callb
     };
     // eslint-disable-next-line no-console
     console.log(`[analytics] ${name}`, eventParams);
-    // Only the live site reports; local copies and previews just log.
+    // Only the live site reports, and only with cookie consent; otherwise just log.
     const host = window.location.hostname;
-    if (host !== "wynback.co.uk" && !host.endsWith(".wynback.co.uk")) {
+    const live = host === "wynback.co.uk" || host.endsWith(".wynback.co.uk");
+    if (!live || !hasAnalyticsConsent()) {
       if (callback) window.setTimeout(done, 0);
       return;
     }

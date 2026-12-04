@@ -76,8 +76,8 @@ function DemoPage() {
               See how many sales are in your database.
             </h1>
             <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-[var(--wb-ink-2)]">
-              Pick a time for a 20-minute call. We&apos;ll show you how Wynback would work with
-              your sales records.
+              Pick a time for a 20-minute call. We&apos;ll show you how Wynback would work with your
+              sales records.
             </p>
           </div>
 
@@ -162,14 +162,19 @@ function DemoPage() {
           className={`${wbContainer} flex flex-col gap-4 text-sm text-[var(--wb-ink-2)] sm:flex-row sm:items-center sm:justify-between`}
         >
           <Wordmark />
-          <p>
-            Questions first?{" "}
-            <Link
-              to="/contact"
-              className="font-medium text-[var(--wb-green)] underline underline-offset-4 hover:text-[var(--wb-green-hover)]"
-            >
-              Get in touch
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to="/privacy" className="hover:text-[var(--wb-ink)]">
+              Privacy
             </Link>
+            <span>
+              Questions first?{" "}
+              <Link
+                to="/contact"
+                className="font-medium text-[var(--wb-green)] underline underline-offset-4 hover:text-[var(--wb-green-hover)]"
+              >
+                Get in touch
+              </Link>
+            </span>
           </p>
         </div>
       </footer>
