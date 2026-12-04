@@ -23,6 +23,7 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { openCookieSettings } from "@/lib/consent";
 import { FOUNDING, foundingPlacesText } from "@/components/wynback/founding";
+import { PLANS } from "@/components/wynback/plans";
 import {
   Wordmark,
   wbContainer,
@@ -138,8 +139,10 @@ function Landing() {
 
   return (
     <div style={wbTokens} className={wbPageClass}>
-      <FoundingBar />
-      <Header />
+      <div className="sticky top-0 z-40">
+        <FoundingBar />
+        <Header />
+      </div>
       <main>
         <Hero />
         <ExplainerVideo />
@@ -177,7 +180,7 @@ const navLinks = [
   { href: "#faq", label: "FAQ" },
 ];
 
-/* Slim announcement above the header. Scrolls away; the header stays sticky. */
+/* Slim announcement above the header; pinned to the top together with it. */
 function FoundingBar() {
   if (FOUNDING.placesLeft <= 0) return null;
   return (
@@ -213,7 +216,7 @@ function Header() {
   const linkClass =
     "text-[15px] font-medium text-[var(--wb-ink-2)] transition-colors hover:text-[var(--wb-ink)]";
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--wb-line)] bg-white/90 backdrop-blur-md">
+    <header className="border-b border-[var(--wb-line)] bg-white/90 backdrop-blur-md">
       <div className={`${container} flex h-16 items-center justify-between`}>
         <Link to="/" aria-label="Wynback home">
           <Wordmark />
@@ -798,7 +801,7 @@ function HowItWorks() {
   ];
 
   return (
-    <section id="how-it-works" className={`${space.base} scroll-mt-16 bg-[var(--wb-wash)]`}>
+    <section id="how-it-works" className={`${space.base} scroll-mt-28 bg-[var(--wb-wash)]`}>
       <div className={container}>
         <h2 className={`${h2} max-w-[20ch]`}>Set up once. Under ten minutes a month after that.</h2>
         <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
@@ -1207,11 +1210,7 @@ function FoundingBand() {
 }
 
 function Pricing() {
-  const plans = [
-    { name: "Forecourt", price: 99, stock: "Up to 30 cars in stock" },
-    { name: "Showroom", price: 149, stock: "31 to 70 cars in stock" },
-    { name: "Supersite", price: 199, stock: "Over 70 cars in stock" },
-  ];
+  const plans = PLANS;
   const included = [
     "We help you set everything up, free",
     "A sequence of emails for each customer, signed by you",
@@ -1220,7 +1219,7 @@ function Pricing() {
     "Cancel anytime",
   ];
   return (
-    <section id="pricing" className={`${space.base} scroll-mt-16`}>
+    <section id="pricing" className={`${space.base} scroll-mt-28`}>
       <div className={container}>
         <h2 className={h2}>Pricing</h2>
         <p className={`${lead} mt-4`}>
@@ -1228,10 +1227,10 @@ function Pricing() {
           cancel anytime.
         </p>
         <FoundingBand />
-        <div className="mt-12 grid gap-6 md:grid-cols-3 md:items-stretch">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 md:items-stretch">
           {plans.map((p, i) => {
-            // The middle plan carries the visual weight; no claim is attached to it.
-            const featured = i === 1;
+            // The larger plan carries the visual weight; no claim is attached to it.
+            const featured = i === plans.length - 1;
             return (
               <div
                 key={p.name}
@@ -1294,14 +1293,10 @@ function Pricing() {
 const REBUY_RATE = 0.01;
 const REBUY_LABEL = "1%";
 
-const PAYBACK_PLANS = [
-  { name: "Forecourt", price: 99 },
-  { name: "Showroom", price: 149 },
-  { name: "Supersite", price: 199 },
-];
+const PAYBACK_PLANS = PLANS;
 
 function Payback() {
-  const [planIndex, setPlanIndex] = useState(1);
+  const [planIndex, setPlanIndex] = useState(0);
   const [carsPerMonth, setCarsPerMonth] = useState(30);
   const [years, setYears] = useState(5);
   const [profit, setProfit] = useState(1500);
@@ -1318,7 +1313,7 @@ function Payback() {
   return (
     <section
       id="payback"
-      className={`${space.base} scroll-mt-16 border-y border-[var(--wb-line)] bg-[var(--wb-wash)]`}
+      className={`${space.base} scroll-mt-28 border-y border-[var(--wb-line)] bg-[var(--wb-wash)]`}
     >
       <div className={`${container} grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20`}>
         <div>
@@ -1330,7 +1325,7 @@ function Payback() {
 
           <fieldset className="mt-10">
             <legend className="text-[15px] font-medium">Your plan</legend>
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="mt-3 grid grid-cols-2 gap-2">
               {PAYBACK_PLANS.map((p, i) => (
                 <button
                   key={p.name}
@@ -1478,8 +1473,8 @@ function Faq() {
       a: (
         <>
           <p>
-            £99, £149 or £199 a month, depending on how many cars you have in stock. Setup is free,
-            and you can cancel anytime with no notice period.
+            £99 a month with up to 50 cars in stock, or £149 a month over 50. Setup is free, and you
+            can cancel anytime with no notice period.
           </p>
         </>
       ),
@@ -1497,7 +1492,7 @@ function Faq() {
     },
   ];
   return (
-    <section id="faq" className={`${space.base} scroll-mt-16`}>
+    <section id="faq" className={`${space.base} scroll-mt-28`}>
       <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
         <div>
           <h2 className={h2}>Questions dealers ask</h2>

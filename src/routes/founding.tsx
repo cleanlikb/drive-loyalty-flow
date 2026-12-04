@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { FOUNDING, foundingPlacesText } from "@/components/wynback/founding";
+import { PLANS } from "@/components/wynback/plans";
 import {
   Wordmark,
   wbContainer,
@@ -27,11 +28,7 @@ export const Route = createFileRoute("/founding")({
   }),
 });
 
-const plans = [
-  { name: "Forecourt", price: 99, stock: "Up to 30 cars in stock" },
-  { name: "Showroom", price: 149, stock: "31 to 70 cars in stock" },
-  { name: "Supersite", price: 199, stock: "Over 70 cars in stock" },
-];
+const plans = PLANS;
 
 const youGet = [
   {
@@ -151,7 +148,7 @@ function FoundingPage() {
             </Block>
 
             <Block title="Your price, locked for a year">
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {plans.map((p) => (
                   <div
                     key={p.name}

@@ -155,9 +155,8 @@ One monthly price, set by how many cars you have in stock. Setup is free and you
 
 | Plan | Price | Who it's for |
 |---|---|---|
-| Forecourt | £99 a month | Up to 30 cars in stock |
-| Showroom | £149 a month | 31 to 70 cars in stock |
-| Supersite | £199 a month | Over 70 cars in stock |
+| Forecourt | £99 a month | Up to 50 cars in stock |
+| Showroom | £149 a month | Over 50 cars in stock |
 
 
 **Every plan includes**
@@ -185,7 +184,7 @@ We provide a data processing agreement, and we're happy to take you through how 
 *Not yet on the page: lawful basis, where data is stored, how a dealer deletes their data. Add once confirmed.*
 
 **What does it cost?**
-£99, £149 or £199 a month, depending on how many cars you have in stock. Setup is free, and you can cancel anytime with no notice period.
+£99 a month with up to 50 cars in stock, or £149 a month over 50. Setup is free, and you can cancel anytime with no notice period.
 
 **We already have a CRM. Why would we need this?**
 Keep your CRM. Wynback works from your past sales records, so there's nothing to connect. Each month it picks out who to contact, writes the emails to get them talking, and sends replies to your inbox. That's the work a CRM usually leaves to your sales team.
@@ -250,7 +249,7 @@ What would it take to pay for itself?
 **Intro**
 Put in your numbers. We assume Wynback converts 1% of your past customers into a sale in a year.
 
-**Inputs:** your plan (Forecourt £99 / Showroom £149 / Supersite £199), cars you sell a month, years of sales records, your average profit per car (£500 to £5,000).
+**Inputs:** your plan (Forecourt £99 / Showroom £149), cars you sell a month, years of sales records, your average profit per car (£500 to £5,000).
 
 **Result:** Extra profit a year, after Wynback = (cars a month × 12 × years) × 1% × profit per car − plan price × 12. Shown with the lines that make it up: "1% of N past customers = X sales", profit from those sales, Wynback for a year.
 
