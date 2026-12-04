@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { openCookieSettings } from "@/lib/consent";
+import { FOUNDING, foundingPlacesText } from "@/components/wynback/founding";
+import { PLANS } from "@/components/wynback/plans";
 import {
   Wordmark,
   wbContainer,
@@ -136,11 +138,11 @@ function Landing() {
   }, []);
 
   return (
-    <div
-      style={wbTokens}
-      className={wbPageClass}
-    >
-      <Header />
+    <div style={wbTokens} className={wbPageClass}>
+      <div className="sticky top-0 z-40">
+        <FoundingBar />
+        <Header />
+      </div>
       <main>
         <Hero />
         <ExplainerVideo />
@@ -178,12 +180,43 @@ const navLinks = [
   { href: "#faq", label: "FAQ" },
 ];
 
+/* Slim announcement above the header; pinned to the top together with it. */
+function FoundingBar() {
+  if (FOUNDING.placesLeft <= 0) return null;
+  return (
+    <Link
+      to="/founding"
+      onClick={() => trackEvent("founding_offer_clicked", { location: "top_bar" })}
+      className="group block bg-[var(--wb-ink)] text-white focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+    >
+      <span
+        className={`${container} flex min-h-11 items-center justify-center gap-x-3 py-2 text-center text-sm sm:text-[15px]`}
+      >
+        <span>
+          <span className="font-semibold">Founding dealers:</span> {FOUNDING.freeShort}
+          <span className="hidden sm:inline">
+            {" "}
+            and your price locked for a year. {foundingPlacesText()}.
+          </span>
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1 font-semibold underline decoration-white/40 underline-offset-4 group-hover:decoration-white">
+          See the offer
+          <ArrowRight
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
   const linkClass =
     "text-[15px] font-medium text-[var(--wb-ink-2)] transition-colors hover:text-[var(--wb-ink)]";
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--wb-line)] bg-white/90 backdrop-blur-md">
+    <header className="border-b border-[var(--wb-line)] bg-white/90 backdrop-blur-md">
       <div className={`${container} flex h-16 items-center justify-between`}>
         <Link to="/" aria-label="Wynback home">
           <Wordmark />
@@ -768,7 +801,7 @@ function HowItWorks() {
   ];
 
   return (
-    <section id="how-it-works" className={`${space.base} scroll-mt-16 bg-[var(--wb-wash)]`}>
+    <section id="how-it-works" className={`${space.base} scroll-mt-28 bg-[var(--wb-wash)]`}>
       <div className={container}>
         <h2 className={`${h2} max-w-[20ch]`}>Set up once. Under ten minutes a month after that.</h2>
         <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
@@ -1132,12 +1165,52 @@ function Proof() {
 /* Pricing                                                             */
 /* ------------------------------------------------------------------ */
 
+/* Founding-dealer offer: a quiet band above pricing, linking to /founding. */
+function FoundingBand() {
+  if (FOUNDING.placesLeft <= 0) return null;
+  return (
+    <aside
+      aria-labelledby="founding-title"
+      className="mt-10 flex flex-col gap-6 rounded-2xl bg-[var(--wb-wash)] p-6 ring-1 ring-[var(--wb-line)] sm:p-8 md:flex-row md:items-center md:justify-between md:gap-12"
+    >
+      <div className="flex items-start gap-5">
+        <span
+          className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--wb-ink)] text-white sm:flex"
+          aria-hidden
+        >
+          <span className="text-xl font-semibold tracking-[-0.03em]">{FOUNDING.totalPlaces}</span>
+        </span>
+        <div>
+          <h3
+            id="founding-title"
+            className="text-xl font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-2xl"
+          >
+            Founding dealers get {FOUNDING.freeShort} and a locked price.
+          </h3>
+          <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-[var(--wb-ink-2)] sm:text-lg">
+            For our first {FOUNDING.totalPlaces} dealers: {FOUNDING.freePeriod}, then your plan
+            price fixed for {FOUNDING.priceLockMonths} months, in return for your feedback.{" "}
+            <span className="font-semibold text-[var(--wb-ink)]">{foundingPlacesText()}.</span>
+          </p>
+        </div>
+      </div>
+      <Link
+        to="/founding"
+        onClick={() => trackEvent("founding_offer_clicked", { location: "pricing_band" })}
+        className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[10px] border-2 border-[var(--wb-green)] bg-white px-5 py-2.5 text-[15px] font-semibold text-[var(--wb-green)] transition-colors duration-200 hover:bg-[var(--wb-green-tint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wb-green)]"
+      >
+        See the founding offer
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+          aria-hidden
+        />
+      </Link>
+    </aside>
+  );
+}
+
 function Pricing() {
-  const plans = [
-    { name: "Forecourt", price: 99, stock: "Up to 30 cars in stock" },
-    { name: "Showroom", price: 149, stock: "31 to 70 cars in stock" },
-    { name: "Supersite", price: 199, stock: "Over 70 cars in stock" },
-  ];
+  const plans = PLANS;
   const included = [
     "We help you set everything up, free",
     "A sequence of emails for each customer, signed by you",
@@ -1146,17 +1219,18 @@ function Pricing() {
     "Cancel anytime",
   ];
   return (
-    <section id="pricing" className={`${space.base} scroll-mt-16`}>
+    <section id="pricing" className={`${space.base} scroll-mt-28`}>
       <div className={container}>
         <h2 className={h2}>Pricing</h2>
         <p className={`${lead} mt-4`}>
           One monthly price, set by how many cars you have in stock. Setup is free and you can
           cancel anytime.
         </p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3 md:items-stretch">
+        <FoundingBand />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 md:items-stretch">
           {plans.map((p, i) => {
-            // The middle plan carries the visual weight; no claim is attached to it.
-            const featured = i === 1;
+            // The larger plan carries the visual weight; no claim is attached to it.
+            const featured = i === plans.length - 1;
             return (
               <div
                 key={p.name}
@@ -1219,14 +1293,10 @@ function Pricing() {
 const REBUY_RATE = 0.01;
 const REBUY_LABEL = "1%";
 
-const PAYBACK_PLANS = [
-  { name: "Forecourt", price: 99 },
-  { name: "Showroom", price: 149 },
-  { name: "Supersite", price: 199 },
-];
+const PAYBACK_PLANS = PLANS;
 
 function Payback() {
-  const [planIndex, setPlanIndex] = useState(1);
+  const [planIndex, setPlanIndex] = useState(0);
   const [carsPerMonth, setCarsPerMonth] = useState(30);
   const [years, setYears] = useState(5);
   const [profit, setProfit] = useState(1500);
@@ -1243,7 +1313,7 @@ function Payback() {
   return (
     <section
       id="payback"
-      className={`${space.base} scroll-mt-16 border-y border-[var(--wb-line)] bg-[var(--wb-wash)]`}
+      className={`${space.base} scroll-mt-28 border-y border-[var(--wb-line)] bg-[var(--wb-wash)]`}
     >
       <div className={`${container} grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20`}>
         <div>
@@ -1255,7 +1325,7 @@ function Payback() {
 
           <fieldset className="mt-10">
             <legend className="text-[15px] font-medium">Your plan</legend>
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="mt-3 grid grid-cols-2 gap-2">
               {PAYBACK_PLANS.map((p, i) => (
                 <button
                   key={p.name}
@@ -1269,7 +1339,9 @@ function Payback() {
                   }`}
                 >
                   <span className="block text-sm font-semibold">{p.name}</span>
-                  <span className="block text-[13px] text-[var(--wb-ink-2)]">£{p.price} a month</span>
+                  <span className="block text-[13px] text-[var(--wb-ink-2)]">
+                    £{p.price} a month
+                  </span>
                 </button>
               ))}
             </div>
@@ -1401,8 +1473,8 @@ function Faq() {
       a: (
         <>
           <p>
-            £99, £149 or £199 a month, depending on how many cars you have in stock. Setup is free,
-            and you can cancel anytime with no notice period.
+            £99 a month with up to 50 cars in stock, or £149 a month over 50. Setup is free, and you
+            can cancel anytime with no notice period.
           </p>
         </>
       ),
@@ -1420,7 +1492,7 @@ function Faq() {
     },
   ];
   return (
-    <section id="faq" className={`${space.base} scroll-mt-16`}>
+    <section id="faq" className={`${space.base} scroll-mt-28`}>
       <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
         <div>
           <h2 className={h2}>Questions dealers ask</h2>
@@ -1501,6 +1573,9 @@ function Footer() {
           <a href="#faq" className="hover:text-[var(--wb-ink)]">
             FAQ
           </a>
+          <Link to="/founding" className="hover:text-[var(--wb-ink)]">
+            Founding dealers
+          </Link>
           <Link to="/contact" className="hover:text-[var(--wb-ink)]">
             Contact
           </Link>

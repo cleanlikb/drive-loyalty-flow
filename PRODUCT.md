@@ -30,7 +30,7 @@ Wynback is NOT a stock-buying or part-exchange acquisition tool, and marketing m
 
 ## Capabilities and Constraints
 
-- Pricing (monthly): Forecourt £99 (up to 30 cars in stock), Showroom £149 (31 to 70), Supersite £199 (over 70). Tiers are set by stock size. Free setup. Cancel anytime.
+- Pricing (monthly): Forecourt £99 (up to 50 cars in stock), Showroom £149 (over 50). Tiers are set by stock size. Free setup. Cancel anytime.
 - Marketing must not anchor messaging to vehicle age or ownership-age bands (e.g. "12 to 60 months").
 - Marketing must not use "contacts leave with your salespeople" as a pain point.
 - Plan contents per tier: undecided / not confirmed; do not invent tier differences.
