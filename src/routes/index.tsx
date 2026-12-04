@@ -16,7 +16,7 @@ const CTA_LABEL = "See how many sales are in your database";
 
 const PAGE_TITLE = "Wynback | Sell again to customers who've bought from you";
 const META_DESCRIPTION =
-  "Each month Wynback finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment. Built for UK independent car dealers.";
+  "Wynback automates your dealership's prospecting. Each month it finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment.";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -283,6 +283,9 @@ function Hero() {
         className={`${container} grid items-center gap-16 pb-24 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-24`}
       >
         <div>
+          <p className="mb-5 text-[15px] font-semibold text-[var(--wb-ink-2)]">
+            Automated prospecting for UK used-car dealers
+          </p>
           <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance sm:text-[3.6rem] lg:text-[4.1rem]">
             You&apos;ve sold to them before. <span>Sell to them again.</span>
           </h1>
@@ -738,8 +741,8 @@ function Outcomes() {
           <dl className="divide-y divide-[var(--wb-line)]">
             {[
               {
-                t: "Your team stops chasing the old sales list",
-                b: "Nobody builds lists or writes emails from scratch. Your part is under ten minutes a month.",
+                t: "Your prospecting runs itself",
+                b: "Nobody builds lists, chases the old sales list or writes emails from scratch. Wynback does it every month, and your part is under ten minutes.",
               },
               {
                 t: "Every email sounds like you",

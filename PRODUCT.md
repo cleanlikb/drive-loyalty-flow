@@ -12,7 +12,7 @@ Dealer principals and sales managers at independent UK used-car dealers. Busy, s
 
 ## Product Purpose
 
-Wynback is a prospecting tool. It finds the sales hiding in a dealer's own past-customer database and re-engages those customers with personal emails so they come back to buy again. Success is more cars sold to people who already bought from the dealer once.
+Wynback automates a dealership's prospecting. It finds the sales hiding in a dealer's own past-customer database and re-engages those customers with personal emails so they come back to buy again. Success is more cars sold to people who already bought from the dealer once.
 
 ## Positioning
 

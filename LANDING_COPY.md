@@ -10,6 +10,9 @@
 
 ## 1. Hero
 
+**Eyebrow (above the headline)**
+Automated prospecting for UK used-car dealers
+
 **Headline (locked, your choice)**
 You've sold to them before. Sell to them again.
 
@@ -88,8 +91,8 @@ What changes for your dealership
 **More sales from customers you already have** *(this one gets the most space on purpose)*
 A past customer has already picked you once. They know you're a proper business and they've driven one of your cars. Wynback makes sure they hear from you, in your name, at the point they're most likely to change, before someone else gets to them. `[NEED: proof: sales a live dealer has made from past customers through Wynback]`
 
-**Your team stops chasing the old sales list**
-Nobody builds lists or writes emails from scratch. Your part is under ten minutes a month.
+**Your prospecting runs itself**
+Nobody builds lists, chases the old sales list or writes emails from scratch. Wynback does it every month, and your part is under ten minutes.
 
 **Every email sounds like you**
 Each one is signed by you and written about the customer's own car. Check them before they go, or let them send on autopilot.
@@ -214,4 +217,4 @@ See the sales in your database
 ## Meta
 
 - **Page title:** Wynback | Sell again to customers who've bought from you
-- **Meta description:** Each month Wynback finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment. Built for UK independent car dealers.
+- **Meta description:** Wynback automates your dealership's prospecting. Each month it finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment.
