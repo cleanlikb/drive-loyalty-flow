@@ -36,7 +36,7 @@ function EmailCard({ e, seqType, onSave, onRegen }: { e: any; seqType: "trade_in
     <Card className="p-5">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-primary/10 text-primary grid place-items-center text-sm font-semibold">{e.step}</div>
+          <div className="h-8 w-8 rounded-full bg-[var(--wb-ink)] text-white grid place-items-center text-sm font-semibold">{e.step}</div>
           <div>
             <div className="text-xs text-muted-foreground">Day {e.send_offset_days}</div>
             <div className="font-medium">Step {e.step}</div>
@@ -144,13 +144,13 @@ function EngagementTimeline({ e }: { e: any }) {
       {nodes.map((n, i) => (
         <div key={n.label} className="flex items-center">
           <div
-            className={`flex items-center justify-center h-6 w-6 rounded-full border ${n.active ? "bg-primary/10 border-primary text-primary" : "bg-muted border-muted-foreground/20 text-muted-foreground/40"}`}
+            className={`flex items-center justify-center h-6 w-6 rounded-full border ${n.active ? "bg-[var(--wb-ink)] border-[var(--wb-ink)] text-white" : "bg-muted border-muted-foreground/20 text-muted-foreground/40"}`}
             title={`${n.label}${n.at ? ` — ${formatDateTime(n.at)}` : ""}${n.count && n.count > 1 ? ` (${n.count} times)` : ""}`}
           >
             <n.icon className="h-3 w-3" />
           </div>
           {i < nodes.length - 1 && (
-            <div className={`w-3 h-px ${n.active ? "bg-primary/30" : "bg-muted-foreground/20"}`} />
+            <div className={`w-3 h-px ${n.active ? "bg-[var(--wb-ink)]/40" : "bg-muted-foreground/20"}`} />
           )}
         </div>
       ))}

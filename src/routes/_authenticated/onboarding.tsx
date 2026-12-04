@@ -101,7 +101,7 @@ function Onboarding() {
       <div className="flex items-center gap-3 mb-8">
         {steps.map((s, i) => (
           <div key={s} className="flex items-center gap-3">
-            <div className={`h-7 w-7 rounded-full grid place-items-center text-xs font-medium ${i < step ? "bg-primary text-primary-foreground" : i === step ? "border-2 border-primary text-primary" : "border text-muted-foreground"}`}>
+            <div className={`h-7 w-7 rounded-full grid place-items-center text-xs font-medium ${i < step ? "bg-[var(--wb-ink)] text-white" : i === step ? "border-2 border-[var(--wb-ink)] text-[var(--wb-ink)]" : "border text-muted-foreground"}`}>
               {i < step ? <Check className="h-4 w-4" /> : i + 1}
             </div>
             <span className={`text-sm ${i === step ? "font-medium" : "text-muted-foreground"}`}>{s}</span>
@@ -142,7 +142,7 @@ function Onboarding() {
             </div>
             <Card className="p-4 bg-muted/40 border-dashed">
               <div className="flex items-start gap-3">
-                <div className="mt-0.5"><Mail className="h-4 w-4 text-primary" /></div>
+                <div className="mt-0.5"><Mail className="h-4 w-4 text-[var(--wb-ink)]" /></div>
                 <div className="space-y-1">
                   <div className="text-sm font-medium flex items-center gap-1.5"><Info className="h-3.5 w-3.5 text-muted-foreground" /> Replies are captured automatically</div>
                   <p className="text-sm text-muted-foreground">

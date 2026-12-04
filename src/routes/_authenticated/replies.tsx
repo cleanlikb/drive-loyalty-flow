@@ -72,11 +72,11 @@ const FILTERS: { value: string; label: string }[] = [
 
 function classBadge(c: string) {
   const variants: Record<string, string> = {
-    hot_lead: "bg-orange-100 text-orange-800 border-orange-200",
-    interested: "bg-blue-100 text-blue-800 border-blue-200",
-    no_longer_owns: "bg-gray-100 text-gray-700 border-gray-200",
-    unsubscribe: "bg-red-100 text-red-800 border-red-200",
-    replied: "bg-slate-100 text-slate-700 border-slate-200",
+    hot_lead: "bg-[var(--wb-amber-tint)] text-[var(--wb-amber-ink)] border-[#F1D9A0]",
+    interested: "bg-[var(--wb-green-tint)] text-[var(--wb-green-hover)] border-[#BFDCCD]",
+    no_longer_owns: "bg-muted text-muted-foreground border-border",
+    unsubscribe: "bg-[#F8E6E2] text-[#8C2F1F] border-[#EBC7BF]",
+    replied: "bg-muted text-[var(--wb-ink-2)] border-border",
   };
   return variants[c] ?? variants.replied;
 }
@@ -257,7 +257,7 @@ function RepliesPage() {
           <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
             <Inbox className="h-6 w-6" /> Inbox
             {unreadCount > 0 && (
-              <Badge className="bg-primary text-primary-foreground ml-1">
+              <Badge className="bg-[var(--wb-ink)] text-white ml-1">
                 {unreadCount} unread
               </Badge>
             )}
@@ -290,7 +290,7 @@ function RepliesPage() {
                     className={cn(
                       "text-xs px-2.5 py-1 rounded-full border transition",
                       filter === f.value
-                        ? "bg-primary text-primary-foreground border-primary"
+                        ? "bg-[var(--wb-ink)] text-white border-[var(--wb-ink)]"
                         : "bg-background hover:bg-muted",
                     )}
                   >
@@ -385,7 +385,7 @@ function RepliesPage() {
                     className={cn(
                       "px-3 py-3 hover:bg-muted/40 transition flex items-start gap-2 cursor-pointer relative",
                       selectedId === r.id && "bg-muted/60",
-                      isUnread && "bg-blue-50/40",
+                      isUnread && "bg-[var(--wb-wash)]",
                     )}
                     onClick={() => setSelectedId(r.id)}
                   >
@@ -402,7 +402,7 @@ function RepliesPage() {
                         aria-label="Select reply"
                       />
                     </div>
-                    <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-medium flex-shrink-0">
+                    <div className="h-9 w-9 rounded-full bg-[var(--wb-ink)] text-white flex items-center justify-center text-xs font-medium flex-shrink-0">
                       {initials(r.customer?.name)}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -416,7 +416,7 @@ function RepliesPage() {
                           {r.customer?.name ?? r.from_email ?? "Unknown"}
                         </span>
                         {r.classification === "hot_lead" && (
-                          <Flame className="h-3.5 w-3.5 text-orange-600 flex-shrink-0" />
+                          <Flame className="h-3.5 w-3.5 text-[var(--wb-amber-ink)] flex-shrink-0" />
                         )}
                         {isUnread && (
                           <span className="h-2 w-2 rounded-full bg-primary flex-shrink-0" />
@@ -556,7 +556,7 @@ function RepliesPage() {
                     </div>
                   )}
                   {selected.next_car_notes && (
-                    <div className="text-sm text-orange-900 bg-orange-50 border border-orange-200 rounded p-3">
+                    <div className="text-sm text-[var(--wb-ink)] bg-[var(--wb-amber-tint)] border border-[#F1D9A0] rounded-lg p-3">
                       <strong>Next-car mention:</strong> {selected.next_car_notes}
                     </div>
                   )}

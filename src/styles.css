@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Wynback design tokens — light-only B2B SaaS.
- * Navy primary, warm off-white surfaces, muted accents.
+ * Wynback design tokens: ink text, wash surfaces, green for actions, amber for replies.
+ * Same palette as the marketing pages (src/components/wynback/brand.tsx).
  */
 
 @theme inline {
@@ -15,7 +15,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,43 +57,55 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.20 0.04 295);
-  --card: oklch(0.97 0.005 285);
-  --card-foreground: oklch(0.20 0.04 295);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.20 0.04 295);
-  --primary: oklch(0.48 0.22 295);
-  --primary-foreground: oklch(0.99 0.005 90);
-  --secondary: oklch(0.96 0.008 285);
-  --secondary-foreground: oklch(0.32 0.1 295);
-  --muted: oklch(0.95 0.008 285);
-  --muted-foreground: oklch(0.52 0.04 295);
-  --accent: oklch(0.93 0.05 60);
-  --accent-foreground: oklch(0.35 0.12 40);
-  --destructive: oklch(0.58 0.22 25);
-  --destructive-foreground: oklch(0.99 0.005 90);
-  --success: oklch(0.65 0.15 155);
-  --success-foreground: oklch(0.99 0.005 90);
-  --warning: oklch(0.8 0.15 75);
-  --warning-foreground: oklch(0.22 0.03 275);
-  --border: oklch(0.9 0.01 285);
-  --input: oklch(0.94 0.01 285);
-  --ring: oklch(0.48 0.22 295);
-  --sidebar: oklch(0.97 0.005 285);
-  --sidebar-foreground: oklch(0.30 0.06 295);
-  --sidebar-primary: oklch(0.48 0.22 295);
-  --sidebar-primary-foreground: oklch(0.99 0.005 90);
-  --sidebar-accent: oklch(0.93 0.03 285);
-  --sidebar-accent-foreground: oklch(0.32 0.1 295);
-  --sidebar-border: oklch(0.9 0.01 285);
-  --sidebar-ring: oklch(0.48 0.22 295);
-  --chart-1: oklch(0.55 0.22 295);
-  --chart-2: oklch(0.68 0.14 175);
-  --chart-3: oklch(0.75 0.15 65);
-  --chart-4: oklch(0.6 0.2 340);
-  --chart-5: oklch(0.55 0.18 20);
+  /* Wynback brand (matches src/components/wynback/brand.tsx) */
+  --wb-ink: #0B1A26;
+  --wb-ink-2: #41505D;
+  --wb-line: #E2E7E5;
+  --wb-wash: #F4F7F5;
+  --wb-green: #0E6B4F;
+  --wb-green-hover: #0A5A42;
+  --wb-green-tint: #E6F2EC;
+  --wb-amber: #F4B740;
+  --wb-amber-tint: #FDF3DC;
+  --wb-amber-ink: #8A5C00;
+
+  --radius: 0.625rem;
+  --background: #FFFFFF;
+  --foreground: #0B1A26;
+  --card: #FFFFFF;
+  --card-foreground: #0B1A26;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1A26;
+  --primary: #0E6B4F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EDF1EF;
+  --secondary-foreground: #0B1A26;
+  --muted: #EDF1EF;
+  --muted-foreground: #52606B;
+  --accent: #EDF1EF;
+  --accent-foreground: #0B1A26;
+  --destructive: #B42318;
+  --destructive-foreground: #FFFFFF;
+  --success: #0E6B4F;
+  --success-foreground: #FFFFFF;
+  --warning: #F4B740;
+  --warning-foreground: #0B1A26;
+  --border: #E2E7E5;
+  --input: #D3DBD8;
+  --ring: #0E6B4F;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #41505D;
+  --sidebar-primary: #0B1A26;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F4F7F5;
+  --sidebar-accent-foreground: #0B1A26;
+  --sidebar-border: #E2E7E5;
+  --sidebar-ring: #0E6B4F;
+  --chart-1: #0B1A26;
+  --chart-2: #0E6B4F;
+  --chart-3: #F4B740;
+  --chart-4: #6B8A9A;
+  --chart-5: #A9B4BC;
 }
 
 .dark {
@@ -164,22 +176,21 @@
 
 
 /* Milestone badge tints */
-@utility milestone-12 { background: oklch(0.94 0.04 155); color: oklch(0.35 0.1 155); }
-@utility milestone-18 { background: oklch(0.94 0.04 195); color: oklch(0.35 0.1 200); }
-@utility milestone-24 { background: oklch(0.94 0.04 245); color: oklch(0.35 0.1 255); }
-@utility milestone-36 { background: oklch(0.94 0.04 300); color: oklch(0.35 0.1 305); }
-@utility milestone-48 { background: oklch(0.94 0.04 55); color: oklch(0.4 0.12 55); }
-@utility milestone-60 { background: oklch(0.94 0.04 20); color: oklch(0.4 0.14 20); }
+@utility milestone-12 { background: #E6F2EC; color: #0A5A42; }
+@utility milestone-18 { background: #E3EEF2; color: #24566B; }
+@utility milestone-24 { background: #E7EAF3; color: #33436E; }
+@utility milestone-36 { background: #EEE8F1; color: #563F66; }
+@utility milestone-48 { background: #FDF3DC; color: #8A5C00; }
+@utility milestone-60 { background: #F8E6E2; color: #8C2F1F; }
 
 @theme {
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   h1, h2 {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 }
 
