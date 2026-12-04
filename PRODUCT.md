@@ -26,6 +26,7 @@ Wynback is NOT a stock-buying or part-exchange acquisition tool, and marketing m
 - Each email is written about the individual customer, signed by the dealer. The dealer chooses: approve every email before it sends, or run it on autopilot.
 - Customer replies land in the dealer's own inbox; a reply stops that customer's remaining emails.
 - The dealer's ongoing time is under 10 minutes a month.
+- The landing page's payback calculator assumes Wynback converts 1% of a dealer's past customers into a sale in a year. This is the founder's working assumption, not a measured result, and is labelled as an estimate on the page.
 
 ## Capabilities and Constraints
 

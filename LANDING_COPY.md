@@ -10,14 +10,11 @@
 
 ## 1. Hero
 
-**Eyebrow (above the headline)**
-Automated prospecting for UK used-car dealers
-
 **Headline (locked, your choice)**
 You've sold to them before. Sell to them again.
 
 **Subhead**
-Every month, Wynback finds the past customers most likely to change their car, and its AI writes them emails in your name, designed to get a reply. Check them first or put it on autopilot.
+**Wynback automates your dealership's prospecting.** Every month it finds the past customers most likely to change their car, and its AI writes them emails in your name, designed to get a reply.
 
 **Primary CTA (button)**
 See how many sales are in your database
@@ -60,10 +57,21 @@ See how many sales are in your database
 **Heading**
 You pay to find new buyers while your old ones buy from someone else.
 
-**Body**
-Most of the marketing money goes on strangers: portal listings, ads, lead fees. Every one of those leads has to be won from scratch.
+*Shown as two panels side by side.*
 
-Meanwhile your sales records are full of people who've already done a deal with you and know where you are. When they're ready to change their car, they hear nothing from you, because nobody on the team has time to work through the old sales list. So they buy from whoever reaches them first.
+**Panel 1: Strangers you pay to reach**
+- Portal listings · You pay
+- Ads · You pay
+- Lead fees · You pay
+
+This is where most of the marketing money goes, and every one of those leads has to be won from scratch.
+
+**Panel 2: People who've already bought from you**
+Example customers (Emma Clarke, Daniel Okafor, Sophie Turner), each marked "Heard nothing".
+
+**They already know you and where you are.** When they're ready to change their car, they hear nothing, because nobody on the team has time to work through the old sales list. So they buy from whoever reaches them first.
+
+*Caption: Example customers are illustrative.*
 
 ---
 
@@ -81,6 +89,13 @@ Each customer gets a short sequence of emails about the car they bought from you
 **Step 3: Take the replies**
 Replies land in your own inbox, ready for you to book an appointment. When a customer replies, Wynback stops their remaining emails, so the conversation is yours.
 
+**Sequence panel: One customer's month** *(animates once on scroll)*
+Daniel gets a short sequence of emails. He replies after the second, so the third never sends and the conversation is yours.
+1. Email 1 · Sent: "Still enjoying the Qashqai?"
+2. Email 2 · Sent: "A quick one about your Qashqai"
+3. Daniel replied: "Good timing. Can I pop in on Saturday?" (Lands in your inbox)
+4. Email 3 · Not sent: Stopped, because Daniel replied
+
 ---
 
 ## 5. What you get
@@ -97,12 +112,18 @@ Nobody builds lists, chases the old sales list or writes emails from scratch. Wy
 **Every email sounds like you**
 Each one is signed by you and written about the customer's own car. Check them before they go, or let them send on autopilot.
 
-**The time it gives back** *(worked example, shown as a two-bar comparison)*
+---
+
+## 5b. Time band (dark, full width, after "What changes")
+
+**Heading**
+Over 22 hours of emails a month. Under 10 minutes of yours.
+
 Most dealers know they should keep in touch with past customers. Hardly any manage it every month, because there's always a car to sell or a customer on the forecourt first.
 
-A dealer selling 30 cars a month sends about 450 emails a month through Wynback. Writing and sending those by hand would take over 22 hours of someone's month.
-- By hand: 22 hrs 30 min (450 emails × 3 minutes)
-- With Wynback: under 10 min (checking the emails, if you choose to)
+A dealer selling 30 cars a month sends about 450 emails a month through Wynback. Wynback does the writing and sending.
+- By hand: 22 hrs 30 min (450 emails × 3 minutes each)
+- With Wynback: under 10 min (checking the emails, if you choose to. On autopilot, just the replies.)
 *Caption: Example based on 3 minutes to write and send each email by hand.*
 *Source: founder's figures (15 cars → 225 emails/month, so 30 cars → 450 at the same ratio; 3 min per email by hand).*
 
@@ -218,3 +239,40 @@ See the sales in your database
 
 - **Page title:** Wynback | Sell again to customers who've bought from you
 - **Meta description:** Wynback automates your dealership's prospecting. Each month it finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment.
+
+---
+
+## 7b. Payback calculator (after pricing)
+
+**Heading**
+What would it take to pay for itself?
+
+**Intro**
+Put in your numbers. We assume Wynback converts 1% of your past customers into a sale in a year.
+
+**Inputs:** your plan (Forecourt £99 / Showroom £149 / Supersite £199), cars you sell a month, years of sales records, your average profit per car (£500 to £5,000).
+
+**Result:** Extra profit a year, after Wynback = (cars a month × 12 × years) × 1% × profit per car − plan price × 12. Shown with the lines that make it up: "1% of N past customers = X sales", profit from those sales, Wynback for a year.
+
+**Payback line:** One extra sale covers about N months of Wynback (profit per car ÷ monthly price).
+
+**Footnote:** An estimate, not a guarantee. Based on Wynback converting 1% of your past customers in a year; your results will depend on your customers and your follow-up.
+
+*Source: founder's working assumption (1% a year). Replace with a measured rate once live dealers have a year of results.*
+
+---
+
+## Book a demo page (/demo)
+
+Every demo button now opens this page instead of Google Calendar.
+
+**Heading:** See how many sales are in your database.
+**Intro:** Pick a time for a 20-minute call. We'll show you how Wynback would work with your sales records.
+
+**On the call**
+- **See Wynback working.** Who it picks each month, the emails it writes in your name, and how replies reach your inbox.
+- **Your sales records, your numbers.** How it would work with the customers you already have, and which of them it would contact first.
+- **Your price, straight away.** Plans are set by how many cars you have in stock. Free setup, cancel anytime, no notice period.
+
+**Calendar:** the Google Calendar booking page, embedded. Fallback link: "Calendar not loading? Open it in a new tab."
+**Footer:** Questions first? Get in touch.

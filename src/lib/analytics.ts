@@ -29,6 +29,12 @@ export function trackEvent(name: string, params?: Record<string, unknown>, callb
     };
     // eslint-disable-next-line no-console
     console.log(`[analytics] ${name}`, eventParams);
+    // Only the live site reports; local copies and previews just log.
+    const host = window.location.hostname;
+    if (host !== "wynback.co.uk" && !host.endsWith(".wynback.co.uk")) {
+      if (callback) window.setTimeout(done, 0);
+      return;
+    }
     if (typeof window.gtag === "function") {
       window.gtag("event", name, eventParams);
     } else {
