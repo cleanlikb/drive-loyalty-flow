@@ -23,7 +23,6 @@ See how many sales are in your database
 20-minute call. Free setup. Cancel anytime.
 
 **Product visual caption**
-Example. Customers, dealer and emails are illustrative.
 
 ---
 
@@ -71,7 +70,6 @@ Example customers (Emma Clarke, Daniel Okafor, Sophie Turner), each marked "Hear
 
 **They already know you and where you are.** When they're ready to change their car, they hear nothing, because nobody on the team has time to work through the old sales list. So they buy from whoever reaches them first.
 
-*Caption: Example customers are illustrative.*
 
 ---
 
@@ -90,11 +88,12 @@ Each customer gets a short sequence of emails about the car they bought from you
 Replies land in your own inbox, ready for you to book an appointment. When a customer replies, Wynback stops their remaining emails, so the conversation is yours.
 
 **Sequence panel: One customer's month** *(animates once on scroll)*
-Daniel gets a short sequence of emails. He replies after the second, so the third never sends and the conversation is yours.
+Daniel gets a short sequence of emails. He replies after the second, books a test drive, and buys his next car from you.
 1. Email 1 · Sent: "Still enjoying the Qashqai?"
 2. Email 2 · Sent: "A quick one about your Qashqai"
 3. Daniel replied: "Good timing. Can I pop in on Saturday?" (Lands in your inbox)
-4. Email 3 · Not sent: Stopped, because Daniel replied
+4. Appointment booked: "Saturday, 10:30. Test drive."
+5. Car sold: "Daniel buys his next car from you" (the climax: Ink card)
 
 ---
 
