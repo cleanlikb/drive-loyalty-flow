@@ -27,6 +27,7 @@ import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedSequencesIndexRouteImport } from './routes/_authenticated/sequences.index'
 import { Route as AuthenticatedSequencesIdRouteImport } from './routes/_authenticated/sequences.$id'
+import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicAdminSeedDemoRouteImport } from './routes/api/public/admin/seed-demo'
 import { Route as ApiPublicCronDispatchEmailsRouteImport } from './routes/api/public/cron/dispatch-emails'
 import { Route as ApiPublicCronMonthlyCohortRouteImport } from './routes/api/public/cron/monthly-cohort'
@@ -128,6 +129,11 @@ const AuthenticatedSequencesIdRoute =
     path: '/sequences/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
+  id: '/api/public/contact',
+  path: '/api/public/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdminSeedDemoRoute = ApiPublicAdminSeedDemoRouteImport.update({
   id: '/api/public/admin/seed-demo',
   path: '/api/public/admin/seed-demo',
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/sequences/$id': typeof AuthenticatedSequencesIdRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
   '/sequences/': typeof AuthenticatedSequencesIndexRoute
   '/api/public/admin/seed-demo': typeof ApiPublicAdminSeedDemoRoute
   '/api/public/cron/dispatch-emails': typeof ApiPublicCronDispatchEmailsRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/sequences/$id': typeof AuthenticatedSequencesIdRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
   '/sequences': typeof AuthenticatedSequencesIndexRoute
   '/api/public/admin/seed-demo': typeof ApiPublicAdminSeedDemoRoute
   '/api/public/cron/dispatch-emails': typeof ApiPublicCronDispatchEmailsRoute
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/sequences/$id': typeof AuthenticatedSequencesIdRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
   '/_authenticated/sequences/': typeof AuthenticatedSequencesIndexRoute
   '/api/public/admin/seed-demo': typeof ApiPublicAdminSeedDemoRoute
   '/api/public/cron/dispatch-emails': typeof ApiPublicCronDispatchEmailsRoute
@@ -259,6 +268,7 @@ export interface FileRouteTypes {
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/sequences/$id'
+    | '/api/public/contact'
     | '/sequences/'
     | '/api/public/admin/seed-demo'
     | '/api/public/cron/dispatch-emails'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/sequences/$id'
+    | '/api/public/contact'
     | '/sequences'
     | '/api/public/admin/seed-demo'
     | '/api/public/cron/dispatch-emails'
@@ -310,6 +321,7 @@ export interface FileRouteTypes {
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/sequences/$id'
+    | '/api/public/contact'
     | '/_authenticated/sequences/'
     | '/api/public/admin/seed-demo'
     | '/api/public/cron/dispatch-emails'
@@ -330,6 +342,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicAdminSeedDemoRoute: typeof ApiPublicAdminSeedDemoRoute
   ApiPublicCronDispatchEmailsRoute: typeof ApiPublicCronDispatchEmailsRoute
   ApiPublicCronMonthlyCohortRoute: typeof ApiPublicCronMonthlyCohortRoute
@@ -466,6 +479,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSequencesIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/contact': {
+      id: '/api/public/contact'
+      path: '/api/public/contact'
+      fullPath: '/api/public/contact'
+      preLoaderRoute: typeof ApiPublicContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/admin/seed-demo': {
       id: '/api/public/admin/seed-demo'
       path: '/api/public/admin/seed-demo'
@@ -548,6 +568,7 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicAdminSeedDemoRoute: ApiPublicAdminSeedDemoRoute,
   ApiPublicCronDispatchEmailsRoute: ApiPublicCronDispatchEmailsRoute,
   ApiPublicCronMonthlyCohortRoute: ApiPublicCronMonthlyCohortRoute,

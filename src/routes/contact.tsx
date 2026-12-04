@@ -23,6 +23,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: wbFontLinks,
   }),
@@ -32,18 +34,31 @@ const inputClass =
   "block w-full rounded-[10px] border border-[var(--wb-line)] bg-white px-3.5 py-3 text-base text-[var(--wb-ink)] placeholder:text-[#7B8893] transition-colors duration-200 hover:border-[#A9B4BC] focus:border-[var(--wb-green)] focus:outline-none focus:ring-2 focus:ring-[var(--wb-green)]/20";
 
 function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", dealership: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({ name: "", email: "", dealership: "", message: "", website: "" });
 
-  // The form hands off to the visitor's email app, pre-filled; nothing is stored here.
-  const send = () => {
-    const subject = encodeURIComponent(`Wynback enquiry from ${form.name || "a dealer"}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nDealership: ${form.dealership}\nEmail: ${form.email}\n\n${form.message}`,
-    );
-    trackEvent("contact_form_sent");
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+  const send = async () => {
+    setStatus("sending");
+    setError("");
+    try {
+      const response = await fetch("/api/public/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(result.error || "Your message could not be sent.");
+      trackEvent("contact_form_sent");
+      setStatus("sent");
+    } catch (cause) {
+      setError(
+        cause instanceof Error && cause.message
+          ? cause.message
+          : "We couldn't send your message just now. Please try again or email kit@wynback.co.uk.",
+      );
+      setStatus("error");
+    }
   };
 
   return (
@@ -124,7 +139,7 @@ function ContactPage() {
 
           <div>
             <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(11,26,38,0.06),0_24px_48px_-16px_rgba(11,26,38,0.22)] sm:p-10">
-              {submitted ? (
+              {status === "sent" ? (
                 <div className="py-8" role="status">
                   <span
                     className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--wb-ink)] text-white"
@@ -133,24 +148,21 @@ function ContactPage() {
                     <Check className="h-5 w-5" />
                   </span>
                   <h2 className="mt-5 text-2xl font-semibold tracking-[-0.025em]">
-                    Your email app should now be open.
+                    Thanks — we&apos;ve got your message.
                   </h2>
                   <p className="mt-2 text-base leading-relaxed text-[var(--wb-ink-2)]">
-                    Your message is ready to send from there. If nothing opened, email us at{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      className="font-medium text-[var(--wb-green)] underline underline-offset-4 hover:text-[var(--wb-green-hover)]"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                    .
+                    We&apos;ll reply to you at <strong className="font-semibold">{form.email}</strong>{" "}
+                    within one working day.
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setForm({ name: "", email: "", dealership: "", message: "", website: "" });
+                      setStatus("idle");
+                    }}
                     className="mt-6 text-[15px] font-medium text-[var(--wb-ink-2)] underline underline-offset-4 hover:text-[var(--wb-ink)]"
                   >
-                    Back to the form
+                    Send another message
                   </button>
                 </div>
               ) : (
@@ -162,6 +174,17 @@ function ContactPage() {
                   className="space-y-5"
                 >
                   <h2 className="text-2xl font-semibold tracking-[-0.025em]">Send us a message</h2>
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="website">Leave this field empty</label>
+                    <input
+                      id="website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.website}
+                      onChange={(e) => setForm({ ...form, website: e.target.value })}
+                    />
+                  </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field label="Your name" id="name">
                       <input
@@ -204,18 +227,26 @@ function ContactPage() {
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                     />
                   </Field>
+                  {status === "error" && (
+                    <p role="alert" className="rounded-[10px] border border-[var(--wb-line)] bg-[var(--wb-wash)] px-4 py-3 text-sm leading-relaxed text-[var(--wb-ink)]">
+                      {error}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--wb-green)] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(11,26,38,0.12),0_4px_12px_-2px_rgba(14,107,79,0.35)] transition-colors duration-200 hover:bg-[var(--wb-green-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wb-green)]"
+                    disabled={status === "sending"}
+                    className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--wb-green)] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(11,26,38,0.12),0_4px_12px_-2px_rgba(14,107,79,0.35)] transition-colors duration-200 hover:bg-[var(--wb-green-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wb-green)] disabled:cursor-wait disabled:opacity-70"
                   >
-                    Send message
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden
-                    />
+                    {status === "sending" ? "Sending…" : "Send message"}
+                    {status !== "sending" && (
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden
+                      />
+                    )}
                   </button>
                   <p className="text-center text-sm text-[var(--wb-ink-2)]">
-                    This opens your email app with the message filled in.
+                    Your message goes straight to Kit — no email app needed.
                   </p>
                 </form>
               )}

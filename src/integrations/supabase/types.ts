@@ -133,6 +133,43 @@ export type Database = {
           },
         ]
       }
+      contact_submissions: {
+        Row: {
+          created_at: string
+          dealership: string | null
+          email: string
+          id: string
+          message: string
+          name: string
+          notification_error: string | null
+          notification_message_id: string | null
+          notification_sent_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dealership?: string | null
+          email: string
+          id?: string
+          message: string
+          name: string
+          notification_error?: string | null
+          notification_message_id?: string | null
+          notification_sent_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          dealership?: string | null
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          notification_error?: string | null
+          notification_message_id?: string | null
+          notification_sent_at?: string | null
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           created_at: string
