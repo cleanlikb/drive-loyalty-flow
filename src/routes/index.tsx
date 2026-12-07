@@ -286,8 +286,9 @@ function Hero() {
             <span className="font-semibold text-[var(--wb-ink)]">
               Wynback automates your dealership&apos;s prospecting.
             </span>{" "}
-            Every month it finds the past customers most likely to change their car, and its AI
-            writes them emails in your name, designed to get a reply.
+            Every month it identifies past customers reaching key ownership milestones,
+            then uses AI to write personal emails in your name, designed to start
+            conversations that help you sell more cars and make more profit.
           </p>
           <DemoButton location="hero" className="mt-9 w-full sm:w-auto" />
           <p className="mt-4 text-[15px] text-[var(--wb-ink-2)]">
