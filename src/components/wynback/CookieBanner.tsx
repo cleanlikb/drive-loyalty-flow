@@ -33,11 +33,11 @@ export function CookieBanner() {
       style={{ fontFamily: '"Hanken Grotesk", ui-sans-serif, system-ui, sans-serif' }}
     >
       <p id="cookie-title" className="text-[17px] font-semibold tracking-[-0.01em]">
-        Can we use analytics cookies?
+        We use cookies
       </p>
       <p id="cookie-text" className="mt-1.5 text-[15px] leading-relaxed text-[#41505D]">
-        Google Analytics and Microsoft Clarity help us see how the site is used. They&apos;re only
-        set if you accept.{" "}
+        Cookies help us see how the site is used and improve it. Accept to allow them, or reject to
+        keep only the essentials.{" "}
         <a
           href="/privacy#cookies"
           className="font-medium text-[#0B1A26] underline underline-offset-4"
@@ -51,14 +51,14 @@ export function CookieBanner() {
           onClick={() => choose("denied")}
           className={`${button} bg-[#0B1A26] text-white hover:bg-[#1C2D3A]`}
         >
-          Reject
+          Reject all
         </button>
         <button
           type="button"
           onClick={() => choose("granted")}
           className={`${button} bg-[#0B1A26] text-white hover:bg-[#1C2D3A]`}
         >
-          Accept
+          Accept all
         </button>
       </div>
     </div>
