@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- The standalone trades landing page uses public/trades/analytics.js for consent-gated GA tracking because its raw HTML response bypasses the React root; include it in both HTML copies.
