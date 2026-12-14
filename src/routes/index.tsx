@@ -39,8 +39,28 @@ const PAGE_TITLE = "Wynback | Sell again to customers who've bought from you";
 const META_DESCRIPTION =
   "Wynback automates your dealership's prospecting. Each month it finds the past customers most likely to change their car and writes them emails in your name, designed to get a reply and book an appointment.";
 
+function TradesRedirect() {
+  useEffect(() => {
+    window.location.replace("/");
+  }, []);
+  return null;
+}
+
 export const Route = createFileRoute("/")({
-  component: Landing,
+  // The home page is the static trades website (public/trades). A full page load of "/" gets it
+  // straight from the server; a client-side link to "/" reloads the page so it is served the same way.
+  // The previous dealership landing page (Landing, below) is kept on the backup/dealership-site branch.
+  server: {
+    handlers: {
+      GET: async () => {
+        const { tradesPageHtml } = await import("@/lib/trades-page");
+        return new Response(tradesPageHtml, {
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      },
+    },
+  },
+  component: TradesRedirect,
   head: () => ({
     meta: [
       { title: PAGE_TITLE },
