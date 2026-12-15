@@ -5,6 +5,8 @@ import { AppShell } from "@/components/AppShell";
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
+    // Dealership pages are retired: send visitors to the home page. Remove this line to restore.
+    throw redirect({ href: "/", reloadDocument: true });
     const { data, error } = await supabase.auth.getUser();
     if (error || !data.user) throw redirect({ to: "/auth", search: { next: undefined } });
     return { user: data.user };

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, Clock, Mail } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
@@ -16,6 +16,10 @@ const DESCRIPTION =
   "Get in touch with the Wynback team about pricing, setup or how Wynback works for your dealership. We reply within one working day.";
 
 export const Route = createFileRoute("/contact")({
+  beforeLoad: () => {
+    // Dealership pages are retired: send visitors to the home page. Remove this line to restore.
+    throw redirect({ href: "/", reloadDocument: true });
+  },
   component: ContactPage,
   head: () => ({
     meta: [

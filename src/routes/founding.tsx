@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
@@ -16,6 +16,10 @@ const TITLE = "Founding dealers | Wynback";
 const DESCRIPTION = `Wynback's first ${FOUNDING.totalPlaces} dealers get ${FOUNDING.freePeriod} and their price locked for ${FOUNDING.priceLockMonths} months, in return for honest feedback.`;
 
 export const Route = createFileRoute("/founding")({
+  beforeLoad: () => {
+    // Dealership pages are retired: send visitors to the home page. Remove this line to restore.
+    throw redirect({ href: "/", reloadDocument: true });
+  },
   component: FoundingPage,
   head: () => ({
     meta: [

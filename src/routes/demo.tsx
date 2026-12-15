@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ArrowLeft, Check, Reply } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
@@ -17,6 +17,10 @@ const DESCRIPTION =
   "Book a 20-minute call with Wynback. See how it finds the past customers most likely to change their car, and how it would work with your sales records.";
 
 export const Route = createFileRoute("/demo")({
+  beforeLoad: () => {
+    // Dealership pages are retired: send visitors to the home page. Remove this line to restore.
+    throw redirect({ href: "/", reloadDocument: true });
+  },
   component: DemoPage,
   head: () => ({
     meta: [

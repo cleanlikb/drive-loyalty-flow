@@ -21,6 +21,8 @@ export const Route = createFileRoute("/auth")({
     next: typeof s.next === "string" ? s.next : undefined,
   }),
   beforeLoad: async ({ search }) => {
+    // Dealership pages are retired: send visitors to the home page. Remove this line to restore.
+    throw redirect({ href: "/", reloadDocument: true });
     const { data } = await supabase.auth.getUser();
     if (data.user) {
       const next = safeNext(search.next);
