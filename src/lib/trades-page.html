@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wynback: high-converting websites for UK businesses</title>
 <meta name="claude:search" content="A one-page marketing website for Wynback, a UK web design agency that builds high-converting websites for trades, education and service businesses. It has a hero with a phone mock-up of a client website, a client result statement, the three sectors, a fixed price with what is included, and a website quote request form. Muted blue-grey page with dark olive buttons.">
-<meta name="description" content="Wynback builds high-converting websites for UK businesses in trades, education and services: live in 5 days for £1,495.">
+<meta name="description" content="Wynback builds high-converting websites for UK businesses in trades, education and services: live in 5 days for £2,495, or £1,495 with the December Xmas offer.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wynback: high-converting websites for UK businesses">
 <meta property="og:description" content="Websites for trades, education and service businesses, built so visitors enquire.">
@@ -71,6 +71,12 @@
   .ms-jobs b { font-weight: 500; font-size: 13px; }
   .ms-job { display: flex; justify-content: space-between; border-bottom: 1px solid #1c1c1c1f; padding-bottom: 8px; color: #38424a; }
   #sectors .panel { --p-h: 420px; } #price .panel { --p-h: 400px; } #price .ui-check__label::after { display: none; } #price .ui-check.is-done .ui-check__label { color: var(--u-ink); } #quote .panel { --p-h: 260px; }
+  :root { --promo: 36px; --nav: calc(72px + var(--promo)); }
+  @media (max-width: 639px) { :root { --promo: 40px; --nav: calc(56px + var(--promo)); } .promo__was { display: none; } }
+  .nav .nav__bar { height: calc(100% - var(--promo)); }
+  .promo { display: flex; text-decoration: none; align-items: center; justify-content: center; flex: none; height: var(--promo); padding: 0 16px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 500; text-align: center; }
+  .promo:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .promo__was { margin-left: 6px; opacity: .75; font-weight: 400; }
   @media (max-width: 639px) { #sectors .panel { --p-h: 260px; } }
 </style>
 </head>
@@ -81,6 +87,7 @@
      buttons solid, mark dots, palette blush-sage-slate, type gabarito, grounds none
      moments: word-highlight in #results -->
 <header class="nav nav--centre">
+  <a class="promo" href="#price">December Xmas offer: £1,495 for your website <span class="promo__was">(usually £2,495)</span></a>
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Wynback</a>
@@ -103,7 +110,7 @@
       <div class="hero__text span-5">
         <p class="hero__kicker">One client: 525% more quote enquiries</p>
         <h1 id="hero-h">High-converting websites for UK businesses</h1>
-        <p class="hero__lead">Wynback designs and builds websites for trades, education and service businesses, laid out so visitors send you an enquiry. Your site is live in 5 days for £1,495.</p>
+        <p class="hero__lead">Wynback designs and builds websites for trades, education and service businesses, laid out so visitors send you an enquiry. Your site is live in 5 days for £2,495, or £1,495 in December.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#quote">Request a website quote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#results">See the client result</a></div>
       </div>
       <div class="hero__media span-6 start-7">
@@ -179,8 +186,8 @@
         <div class="span-5 stack-5">
           <h2 id="price-h">One price for your website</h2>
           <p class="t-lead">Every Wynback website comes with the same five things at one fixed price: design and build, a phone-first layout, an enquiry form, local SEO and your Google Business Profile.</p>
-          <p class="t-stat">£1,495</p>
-          <p class="muted">Live in 5 days</p>
+          <p class="t-stat">£2,495</p>
+          <p class="muted">December Xmas offer: £1,495. Live in 5 days.</p>
           <div class="btn-row"><a class="btn btn--primary" href="#quote">Request a website quote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
         <div class="panel span-6 start-7">
@@ -245,7 +252,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">More enquiries from your website</h2><p class="t-lead">£1,495, live in 5 days. Tell us about your business and we reply with a quote.</p></div>
+        <div><h2 id="close-h">More enquiries from your website</h2><p class="t-lead">£2,495, or £1,495 in December, live in 5 days. Tell us about your business and we reply with a quote.</p></div>
         <a class="btn btn--primary" href="#quote">Request a website quote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </div>
